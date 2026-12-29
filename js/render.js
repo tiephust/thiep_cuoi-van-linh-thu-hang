@@ -57,7 +57,7 @@
         ${reveal('rotate-right', 120, 2000, 'envelope-wrap', `
           <div class="envelope-photo">
             <div class="env-flora">${App.flora('bo')}</div>
-            <svg class="env-back" viewBox="0 0 600 900" aria-hidden="true"><path d="M14,500 L262,214 Q300,180 338,214 L586,500 Z" fill="#f2f4f5" stroke="#d4d8db"/><path d="M42,500 L270,236 Q300,208 330,236 L558,500 Z" fill="#5486ad"/><rect x="14" y="498" width="572" height="376" rx="8" fill="#477aa2"/></svg>
+            <svg class="env-back" viewBox="0 0 600 900" aria-hidden="true"><path d="M14,500 L262,214 Q300,180 338,214 L586,500 Z" fill="#f2f5f3" stroke="#d4dbd6"/><path d="M42,500 L270,236 Q300,208 330,236 L558,500 Z" fill="#1b5138"/><rect x="14" y="498" width="572" height="376" rx="8" fill="#15422d"/></svg>
             <div class="env-liner">${App.flora('bong')}${App.flora('bong')}${App.flora('bong')}</div>
             <div class="envelope-picture picture-one">${photo(C.countdown.envelopeImages[0], 'Khoảnh khắc của cặp đôi')}</div>
             <div class="envelope-picture picture-two">${photo(C.countdown.envelopeImages[1], 'Khoảnh khắc của cặp đôi')}</div>

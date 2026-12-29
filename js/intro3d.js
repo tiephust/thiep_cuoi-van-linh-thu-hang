@@ -309,7 +309,7 @@
 
   /* Mốc thời gian (giây): 0–3.1 rồng bơi theo đường cuộn, phượng liệng xuống · 2.9–4.2 chữ lồng hiện dần
      · đứng chầu nhau tới 7.0 · tan thành vệt sáng 8.4 */
-  const TL = { w1: 0.6, w2: 2.6, w3: 4.9, swim: 3.1, landA: 0.25, landB: 3.5, monoA: 2.9, monoB: 4.3, morph: 7.0, done: 8.4 };
+  const TL = { w1: 0.6, w2: 2.6, w3: 4.9, swim: 3.1, landA: 0.2, landB: 3.9, monoA: 3.5, monoB: 4.8, morph: 7.0, done: 8.4 };
 
   const q = (x, y, z = 0) => [(x - 480) / 150, (660 - y) / 150, z];
   const f = (x, y, z = 0) => [(x - 570) / 150, (440 - y) / 150, z]; // khung phượng, gốc ở lưng
@@ -773,7 +773,7 @@
       const g = new THREE.Group(); dragon.add(g); add(dragonLeg(D, dir, k), mDragon, g).position.z = dz; return { u, g };
     });
     add(phoenixBody(D), mPhoenix, phoenix);
-    add(phoenixTail(D), mPhoenix, phoenix);
+    const tailMesh = add(phoenixTail(D), mPhoenix, phoenix);
     const wings = WINGS.map((W, i) => { const o = add(wing(D, W), mat(PALE, pWind, bends[i]), phoenix); o.position.set(...f(...W.at)); return o; });
     const flapAxis = new THREE.Vector3(0.93, -0.36, 0).normalize();
 
@@ -820,6 +820,51 @@
     })));
     points.frustumCulled = false; points.visible = false; points.renderOrder = 8;
     scene.add(points);
+
+    /* Vệt bụi vàng rơi theo đuôi và cánh phượng lúc liệng xuống, toả thêm một vòng khi vừa đáp */
+    const tn = low ? 420 : 1100, tp = new Float32Array(tn * 3), tv = new Float32Array(tn * 3), ta = new Float32Array(tn), tl = new Float32Array(tn), ts = new Float32Array(tn);
+    for (let i = 0; i < tn; i++) ts[i] = rnd();
+    const tg = keep(new THREE.BufferGeometry());
+    tg.setAttribute('position', new THREE.BufferAttribute(tp, 3));
+    tg.setAttribute('aA', new THREE.BufferAttribute(ta, 1));
+    tg.setAttribute('s', new THREE.BufferAttribute(ts, 1));
+    const trail = new THREE.Points(tg, keep(new THREE.ShaderMaterial({
+      uniforms: { uT: G.uT, uPx }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fragmentShader: PFRAG,
+      vertexShader: `attribute float s,aA; uniform float uT,uPx; varying vec3 vC; varying float vO; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.0); gl_Position=projectionMatrix*mv;
+        float b=fract(s*17.0); gl_PointSize=min(34.0,uPx*(0.8+2.0*b*b*b)/-mv.z); vC=mix(vec3(1.0,0.72,0.34),vec3(1.0,0.93,0.74),fract(s*31.0)); vO=aA*(0.65+0.35*sin(uT*8.0+s*90.0)); }`,
+    })));
+    trail.frustumCulled = false; trail.renderOrder = 7;
+    scene.add(trail);
+    let ti = 0, owed = 0, landed = false;
+    const spark = (vx, vy, vz, life) => { const j = ti * 3; tp[j] = v3.x; tp[j + 1] = v3.y; tp[j + 2] = v3.z; tv[j] = vx; tv[j + 1] = vy; tv[j + 2] = vz; tl[ti] = life; ti = (ti + 1) % tn; };
+    function trailStep(dt) {
+      const far = phoenixFar();
+      if (t > TL.landA && far > 0.015) {
+        phoenix.updateMatrixWorld(true);
+        owed += dt * (low ? 170 : 430) * min(1, 0.3 + far * 2.2);
+        for (; owed >= 1; owed--) {
+          const o = rnd() < 0.7 ? tailMesh : wings[rnd() < 0.5 ? 0 : 1], a = o.geometry.attributes.position, k = floor(rnd() * a.count);
+          v3.set(a.getX(k), a.getY(k), a.getZ(k)).applyMatrix4(o.matrixWorld);
+          spark((rnd() - 0.5) * 0.35, 0.1 - rnd() * 0.35, (rnd() - 0.5) * 0.3, 1.1 + rnd() * 1.1);
+        }
+      } else if (!landed && t > TL.landA) {
+        landed = true;
+        for (let i = 0; i < (low ? 60 : 150); i++) {
+          const a = rnd() * PI * 2, v = 1.1 + rnd() * 0.9;
+          v3.set(cos(a) * 0.5, sin(a) * 0.5, 0.1).applyMatrix4(phoenix.matrixWorld);
+          spark(cos(a) * v, sin(a) * v, (rnd() - 0.5) * 0.4, 0.9 + rnd() * 0.8);
+        }
+      }
+      const drag = Math.exp(-1.5 * dt);
+      for (let i = 0; i < tn; i++) {
+        if (tl[i] <= 0) { ta[i] = 0; continue; }
+        const j = i * 3; tl[i] -= dt; tv[j] *= drag; tv[j + 1] = tv[j + 1] * drag - 0.4 * dt; tv[j + 2] *= drag;
+        tp[j] += (tv[j] + 0.12 * sin(st.time * 2 + ts[i] * 40)) * dt; tp[j + 1] += tv[j + 1] * dt; tp[j + 2] += tv[j + 2] * dt;
+        ta[i] = clamp(tl[i] / 0.9);
+      }
+      tg.attributes.position.needsUpdate = true;
+      tg.attributes.aA.needsUpdate = true;
+    }
 
     /* Bụi sáng lơ lửng */
     const dn = low ? 90 : 170, dp = new Float32Array(dn * 3), ds = new Float32Array(dn);
@@ -870,6 +915,7 @@
     const move = (e) => { px = e.clientX / (innerWidth || 1) - 0.5; py = e.clientY / (innerHeight || 1) - 0.5; };
     addEventListener('pointermove', move, { passive: true });
 
+    const phoenixFar = () => 1 - outC(span(t, TL.landA, TL.landB));
     function pose(dt) {
       const T = st.time;
       /* Rồng bơi dọc theo chính đường cuộn của mình rồi dừng êm, thân còn thở nhẹ */
@@ -889,10 +935,10 @@
       });
       dWind.value = 1.9 - 0.9 * calm;
 
-      /* Phượng liệng từ trên cao bên phải xuống, đập cánh mạnh rồi thong thả */
-      const fl = outC(span(t, TL.landA, TL.landB)), far = 1 - fl;
-      phoenix.position.set(FO[0] + pOff[0] + 5.2 * far, FO[1] + pOff[1] + 4.6 * far * far + 1.1 * sin(PI * far) - 0.0 + 0.045 * sin(T * 1.5), -2.4 * sin(PI * far) + 0.04 * sin(T * 1.1));
-      phoenix.rotation.set(0.35 * far, 0.75 * far + 0.06 * sin(T * 0.7), -0.38 * sin(PI * min(1, far * 1.1)) + 0.02 * sin(T * 1.5 + 1));
+      /* Phượng lượn chữ S từ trên cao xuống ngang rồng, đập cánh mạnh, ngả người phanh lại rồi thong thả */
+      const far = phoenixFar(), sway = -sin(PI * 2 * far) * far, brake = sin(PI * clamp(far / 0.22)) * (far < 0.22 ? 1 : 0);
+      phoenix.position.set(FO[0] + pOff[0] + far - 1.7 * sway, FO[1] + pOff[1] + 7.2 * pow(far, 1.25) - 0.16 * brake + 0.045 * sin(T * 1.5), 0.9 * sin(PI * far) + 0.04 * sin(T * 1.1));
+      phoenix.rotation.set(0.35 * far - 0.12 * brake, 0.7 * sway + 0.06 * sin(T * 0.7), -0.42 * sway - 0.1 * brake + 0.02 * sin(T * 1.5 + 1));
       beat += dt * (3.0 + 5.5 * min(1, far * 1.6));
       const s = sin(beat), stroke = s * (0.82 + 0.18 * s), amp = 0.2 + 0.42 * min(1, far * 1.5);
       wings.forEach((w, i) => {
@@ -904,6 +950,7 @@
     }
 
     let pOff = [0, 0], dOff = [0, 0];
+    const DS = 0.97, PS = 1, PX = 0.15, PY = -2.61; // hạ phượng từ khung bìa mẫu xuống ngang rồng
     function resize() {
       const w = innerWidth || canvas.clientWidth || 390, h = innerHeight || canvas.clientHeight || 844;
       renderer.setSize(w, h, false);
@@ -914,15 +961,15 @@
       if (shade) shade.setSize(Math.round(w / h * 420), 420);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      // màn dọc: chéo góc như bìa mẫu · màn ngang: tách ra hai bên, phượng hạ xuống ngang rồng
+      // rồng và phượng ngang hàng, đỉnh và đáy bằng nhau · màn ngang: tách rộng ra hai bên
       const wide = sm((camera.aspect - 0.7) / 0.9), short = h < 560 && camera.aspect > 1;
-      dOff = [-0.95 * wide, 0.55 * wide]; pOff = [1.15 * wide, -0.75 * wide];
-      dragon.position.set(dOff[0], dOff[1], 0);
-      mono.position.set(0.08 + 0.18 * wide, -0.3 + 0.1 * wide, 0.05); mono.scale.setScalar(0.86 + 0.42 * wide);
-      const x0 = -3.05 + dOff[0], x1 = 3.2 + pOff[0], y0 = -4.75 + dOff[1], y1 = 3.3 + pOff[1];
+      dOff = [-0.95 * wide, 0]; pOff = [PX + 1.15 * wide, PY];
+      dragon.position.set(dOff[0], dOff[1], 0); dragon.scale.setScalar(DS); phoenix.scale.setScalar(PS);
+      mono.position.set(0.12 - 0.12 * wide, 1.75 - 4.0 * wide, 0.05); mono.scale.setScalar(0.95);
+      const x0 = -3.1 + dOff[0], x1 = 3.2 + pOff[0], y0 = -4.75 + dOff[1], y1 = 2.5 - 1.3 * wide;
       const half = Math.tan((camera.fov * PI) / 360), tall = camera.aspect < 1;
       const top = tall ? 0.11 : 0.05, foot = tall ? 0.24 : short ? 0.3 : 0.24; // chừa nút Bỏ qua phía trên, chữ phía dưới
-      dist = max(((x1 - x0) / 2) * 1.05 / (half * camera.aspect), (y1 - y0) / 2 / ((1 - top - foot) * half));
+      dist = max(((x1 - x0) / 2) * 1.08 / (half * camera.aspect), (y1 - y0) / 2 / ((1 - top - foot) * half));
       hh = dist * half;
       target.set((x0 + x1) / 2, (y0 + y1) / 2 - hh * (foot - top) * (tall ? 0.8 : 1), 0);
       uPx.value = (pr * h * 0.05) / half;
@@ -957,6 +1004,7 @@
       G.uT.value += dt;
       st.time = G.uT.value;
       pose(dt);
+      trailStep(dt);
       const morph = span(t, TL.morph, TL.done);
       if (morph > 0) {
         if (!sown) sow();
@@ -997,9 +1045,9 @@
       if (!sealed && t >= TL.done) { sealed = true; opt.onDone(); }
 
       if (shade && bgU.uOn.value) { // lượt vẽ bóng: chỉ lấy hình bao của khối vàng
-        const p = points.visible; bg.visible = dust.visible = points.visible = false;
+        const p = points.visible; bg.visible = dust.visible = trail.visible = points.visible = false;
         renderer.setRenderTarget(shade); renderer.render(scene, camera); renderer.setRenderTarget(null);
-        bg.visible = dust.visible = true; points.visible = p;
+        bg.visible = dust.visible = trail.visible = true; points.visible = p;
       }
       composer.render();
     }

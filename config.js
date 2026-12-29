@@ -110,7 +110,7 @@ window.CONFIG = {
     title: 'Sổ lưu bút',
     subtitle: 'Ký tên và gửi những lời chúc tốt đẹp nhất\nđến cô dâu chú rể trong ngày trọng đại.',
     boardImage: 'assets/images/hl-7848.jpg',
-    signatureColor: '#102739',
+    signatureColor: '#0f3a2a',
     pageSize: 5,
   },
   rsvp: { enabled: false, eyebrow: 'Xác nhận tham dự', title: 'Trân trọng đón tiếp!' },
@@ -129,9 +129,9 @@ window.CONFIG = {
   effects: {
     // Màn mở: Long – Phụng 3D -> cửa kéo đóng dấu L&H -> tự mở sau autoOpenAfter ms (khách chạm thì mở ngay)
     //   style: 'long-phung' (khối vàng 3D) | 'long-phung-2d' (tranh ép kim 2D) | 'chim' | 'cay' | 'tim'. Xem thử: ?mo=long-phung-2d
-    //   tone (nền cảnh Long – Phụng): 'xanh' hợp tông thiệp | 'luc-bao' xanh lục bảo như bìa mẫu
+    //   tone (nền cảnh Long – Phụng): 'luc-bao' xanh ngọc hợp tông thiệp | 'xanh' xanh da trời
     opening: {
-      enabled: true, style: 'long-phung', tone: 'xanh', sceneSpeed: 1, autoOpenAfter: 2500, doorMs: 1900,
+      enabled: true, style: 'long-phung', tone: 'luc-bao', sceneSpeed: 1, autoOpenAfter: 2500, doorMs: 1900,
       words: ['Duyên lành hội ngộ', 'Tình yêu kết trái\nHạnh phúc đơm hoa', 'Trăm năm hạnh phúc'],
     },
     reveal: { enabled: true, speed: 1, threshold: 0.08, rootMargin: '0px 0px -8% 0px' },
@@ -143,7 +143,7 @@ window.CONFIG = {
     },
     toss: { enabled: true, doubleTap: true, everySeconds: 25 },
     filmSeconds: 3,
-    falling: { type: 'tulips', colors: ['#ffffff', '#e4ebf1', '#b9cbd8', '#7f9aae'], count: null },
+    falling: { type: 'tulips', colors: ['#ffffff', '#e4f1e8', '#b9d8c4', '#7fae94'], count: null },
     autoScroll: { enabled: true, pxPerSecond: 50, startAfter: 1200, resumeAfter: 2000 },
   },
 
