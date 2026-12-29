@@ -23,7 +23,7 @@ Tham số link: `?khach=Anh+Nam` (tên khách, in cả lên cửa), `?mo=chim|ca
 | Bố cục theo bộ ảnh, bo góc ảnh (`--photo-radius`) | `css/layout.css` |
 | Màu, hoa, vé sự kiện, lịch, lì xì, kiểu hiện ảnh | `css/identity.css` |
 | Màn mở thiệp | `css/opening.css`, `js/opening.js`, `js/intro3d.js` |
-| Con dấu T&A | mở `tools/con-dau.html`, tải ảnh, chép đè `assets/theme/seal.webp`; đổi `monogram` trong `config.js` |
+| Con dấu L & H | mở `tools/con-dau.html`, tải ảnh, chép đè `assets/theme/seal.webp`; đổi `monogram` trong `config.js` |
 | Nhạc nền | `assets/audio/canon.mp3` (dựng bằng `tools/nhac-canon.py`), đổi ở `music.src` trong `config.js` |
 | Hoa phác thảo | `js/flora.js` (mục `ART`) |
 | Khoảng cách, bố cục nền | `css/theme.css` |

@@ -6,28 +6,28 @@
 
 /* Ảnh nền sáng trên giấy sáng: viền mảnh + bóng mềm để ảnh không chìm vào nền */
 .gallery-image-crop,.photo{position:relative}
-.gallery-image-crop::after,.envelope-picture::after,.photo::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgb(14 44 31/.09)}
-.envelope-picture{border-radius:6px;box-shadow:0 1px 6px rgb(14 44 31/.3)}
+.gallery-image-crop::after,.envelope-picture::after,.photo::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgb(14 31 44/.09)}
+.envelope-picture{border-radius:6px;box-shadow:0 1px 6px rgb(14 31 44/.3)}
 .envelope-picture > img{border-radius:4px}
-.person-photo,.gallery-image{border-radius:10px;box-shadow:0 0 0 1px rgb(14 44 31/.06),0 10px 24px -8px rgb(14 44 31/.34)}
+.person-photo,.gallery-image{border-radius:10px;box-shadow:0 0 0 1px rgb(14 31 44/.06),0 10px 24px -8px rgb(14 31 44/.34)}
 .person-photo img,.gallery-image-crop{border-radius:5px}
 
 /* ---------- Màn đầu: chữ ở mảng tường trống, người và hoa để nguyên ---------- */
 .hero-section{aspect-ratio:1/2;container-type:inline-size}
-.hero-overlay{inset:auto 0 0;height:64px;background:linear-gradient(rgb(252 252 250/0),#fcfcfa)}
+.hero-overlay{inset:auto 0 0;height:64px;background:linear-gradient(rgb(200 216 228/0),#c8d8e4)}
 .hero-section .card-banner-inner{inset:0 0 auto;justify-content:flex-start;padding:clamp(22px,8.7cqw,40px) 16px 0}
-.hero-section .wedding-text{color:#215d42;text-shadow:none;font-size:clamp(42px,15.2cqw,66px);white-space:nowrap}
-.wedding-name-wrapper{display:flex;flex-direction:column;align-items:center;margin-top:3cqw;color:#0e2c1f}
-.hero-section .wedding-name{order:1;color:#0e2c1f;font-family:var(--font-g4-ergisa),serif;font-size:calc(clamp(19px,7cqw,34px)*var(--fit-scale,1));letter-spacing:.5px;line-height:1.35}
-.wedding-date{order:2;display:flex;align-items:center;gap:14px;margin-top:4px;color:#215d42;font-size:clamp(15px,4.3cqw,19px);text-indent:0}
+.hero-section .wedding-text{color:#2c5b80;text-shadow:none;font-family:var(--font-g4-ergisa),serif;font-weight:600;font-size:clamp(25px,9cqw,42px);letter-spacing:.01em;line-height:1.2;white-space:nowrap}
+.wedding-name-wrapper{display:flex;flex-direction:column;align-items:center;margin-top:1cqw;color:#0e1f2c}
+.hero-section .wedding-name{order:1;color:#0e1f2c;font-family:var(--font-script);font-weight:400;text-transform:none;font-size:calc(clamp(32px,11.6cqw,54px)*var(--fit-scale,1));letter-spacing:0;line-height:1.25}
+.wedding-date{order:2;display:flex;align-items:center;gap:14px;margin-top:4px;color:#2c5b80;font-size:clamp(15px,4.3cqw,19px);text-indent:0}
 .wedding-date::before,.wedding-date::after{content:"";width:34px;height:1px;background:currentColor;opacity:.5}
 .hero-tagline{order:3;margin:8px auto 0;color:#3d6f99;font-size:clamp(14px,4.1cqw,18px);text-shadow:none}
 
 /* ---------- Save the date: chữ ở góc đỏ trống ---------- */
 .save-date-section{height:auto;aspect-ratio:4/5}
-.save-date-shade{background:linear-gradient(160deg,rgb(8 24 16/.35),transparent 45%)}
+.save-date-shade{background:linear-gradient(160deg,rgb(8 17 24/.35),transparent 45%)}
 .save-date-heading{inset:0 auto auto 0}
-.save-date-section h2{max-width:6.2em;padding:34px 0 0 26px;font-size:44px;line-height:1.08;color:#fdf1e4}
+.save-date-section h2{max-width:6.2em;padding:34px 0 0 26px;font-size:44px;line-height:1.08;color:#f8f0e5}
 
 /* ---------- Album: lưới tạp chí 6 cột ---------- */
 .chapter{padding:0 12px}
@@ -45,7 +45,7 @@
 .photo-big > img,.photo-bigR > img{position:absolute;inset:0}
 /* Bố cục chọn lọc: ảnh tràn viền, ảnh nhỏ viền trắng đè góc */
 .photo-wide{grid-column:span 6;margin:0 -12px;width:calc(100% + 24px);aspect-ratio:1/1;border-radius:0}
-.photo.photo-inset,.photo.photo-insetR{grid-column:span 6;width:46%;margin-top:-34%;z-index:3;border:5px solid #fdfefe;border-radius:4px;box-shadow:0 18px 30px -12px rgb(14 44 31/.45);overflow:hidden}
+.photo.photo-inset,.photo.photo-insetR{grid-column:span 6;width:46%;margin-top:-34%;z-index:3;border:5px solid #fdfefe;border-radius:4px;box-shadow:0 18px 30px -12px rgb(14 31 44/.45);overflow:hidden}
 .photo-inset{justify-self:start;margin-left:3%}.photo-insetR{justify-self:end;margin-right:3%}
 .chapter{position:relative}
 .chapter > .flora{position:absolute;z-index:0;bottom:0;width:29%;opacity:.85}
@@ -53,14 +53,15 @@
 /* Cắt cận: phóng quanh điểm lấy nét */
 .photo > img{transform:scale(var(--zoom,1));transform-origin:var(--focus,50% 50%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 @media(hover:hover){.photo:hover > img{transform:scale(calc(var(--zoom,1)*1.035))}}
-.chapter-red.chapter{margin-top:30px;padding:26px 14px;background:#123a28}
-.chapter-red .photo::after{box-shadow:inset 0 0 0 1px rgb(216 239 233/.2)}
+.chapter-red.chapter{margin-top:30px;padding:26px 14px;background:#3f7199}
+.chapter-red .photo::after{box-shadow:inset 0 0 0 1px rgb(216 229 239/.2)}
 
 /* ---------- Trang kết ---------- */
-.app-footer{aspect-ratio:2/3;background:#0c261a}
-.footer-overlay{background:linear-gradient(rgb(12 38 26/0) 36%,rgb(10 33 23/.84) 60%,#0a2016 100%)}
+.app-footer{aspect-ratio:2/3;background:#2a5374}
+.footer-overlay{background:linear-gradient(rgb(42 83 116/0) 36%,rgb(42 83 116/.84) 60%,#2a5374 100%)}
 .footer-tagline{max-width:360px}
 .footer-content{padding-inline:22px}
-.footer-thank-you{color:#fdeee0}
-.footer-names{padding-left:46px}
-.signature-board .signature-board-empty{top:10%;color:#174832}
+.footer-thank-you{color:#f8f0e5}
+.footer-names,.footer-date{padding:0}
+.footer-date{margin:4px 0 0;color:#f8f0e5;font:500 16px/1.5 var(--font-g4-lora),serif;letter-spacing:.14em}
+.signature-board .signature-board-empty{top:10%;color:#f8f0e5}

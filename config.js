@@ -22,8 +22,8 @@ window.CONFIG = {
   countdown: {
     date: '2027-01-08',
     time: '13:15',
-    heading: 'We will become\nHusband and Wife in',
-    envelopeImages: ['assets/images/hl-7564.jpg', 'assets/images/hl-8131.jpg'],
+    heading: 'Our wedding begins in',
+    envelopeImages: ['assets/images/hl-8131.jpg', 'assets/images/hl-7564.jpg'], // [ảnh phải nằm trên, ảnh trái]
   },
   saveTheDate: { image: 'assets/images/hl-7280.jpg', title: 'Save the Date' },
 
@@ -37,7 +37,7 @@ window.CONFIG = {
     },
     groom: {
       label: 'Nhà trai', father: 'Nguyễn Văn Xuân', mother: 'Nguyễn Thị Vinh',
-      address: 'TDP Lựa, TDP Đỉnh, P. Quế Võ, TP Bắc Ninh',
+      address: 'TDP Lựa, P. Quế Võ, TP Bắc Ninh',
       map: 'https://www.google.com/maps?q=21.1439380,106.1744330', // toạ độ tư gia nhà trai
     },
   },
@@ -49,7 +49,7 @@ window.CONFIG = {
     guest: 'Quý vị',
     message: 'Tới dự bữa cơm thân mật\nvà chung vui cùng gia đình chúng tôi',
     firstSide: 'bride',
-    scheduleSide: 'bride', // chỉ nhà gái có lịch: link nhà trai cũng xem lịch nhà gái, không có nút chuyển bên
+    // hai nhà đều có lịch: có nút chọn Nhà trai / Nhà gái; link trai/ mở sẵn nhà trai, gai/ mở sẵn nhà gái
     events: {
       bride: [
         { name: 'Bữa cơm thân mật', date: '2027-01-07', time: '16:00', featured: false,
@@ -59,7 +59,15 @@ window.CONFIG = {
           location: 'Tư gia nhà gái\nTDP Đỉnh, P. Quế Võ, TP Bắc Ninh',
           map: 'https://www.google.com/maps?q=21.1512567,106.1588309' },
       ],
-      groom: [], // chưa có lịch nhà trai: không tự gán lịch nhà gái
+      // nhà trai: cùng giờ với nhà gái (theo xác nhận 29/12), đổi giờ ở đây nếu khác
+      groom: [
+        { name: 'Bữa cơm thân mật', date: '2027-01-07', time: '16:00', featured: false,
+          location: 'Tư gia nhà trai\nTDP Lựa, P. Quế Võ, TP Bắc Ninh',
+          map: 'https://www.google.com/maps?q=21.1439380,106.1744330' },
+        { name: 'Lễ Thành Hôn', date: '2027-01-08', time: '13:15', featured: true,
+          location: 'Tư gia nhà trai\nTDP Lựa, P. Quế Võ, TP Bắc Ninh',
+          map: 'https://www.google.com/maps?q=21.1439380,106.1744330' },
+      ],
     },
   },
 
@@ -102,7 +110,7 @@ window.CONFIG = {
     title: 'Sổ lưu bút',
     subtitle: 'Ký tên và gửi những lời chúc tốt đẹp nhất\nđến cô dâu chú rể trong ngày trọng đại.',
     boardImage: 'assets/images/hl-7848.jpg',
-    signatureColor: '#0f3a2a',
+    signatureColor: '#102739',
     pageSize: 5,
   },
   rsvp: { enabled: false, eyebrow: 'Xác nhận tham dự', title: 'Trân trọng đón tiếp!' },
@@ -111,7 +119,7 @@ window.CONFIG = {
   footer: {
     image: 'assets/images/hl-7662.jpg',
     title: 'Thank you',
-    message: 'Cảm ơn Quý vị đã dành tình yêu thương và những lời chúc tốt đẹp cho chúng tôi. Sự có mặt của Quý vị là niềm vinh hạnh của hai gia đình.',
+    message: '', // đã có Thank you nên bỏ đoạn cảm ơn; điền chữ vào đây nếu muốn hiện lại
   },
 
   /* ---------- Nhạc ---------- */
@@ -120,9 +128,10 @@ window.CONFIG = {
   /* ---------- HIỆU ỨNG & CHUYỂN CẢNH ---------- */
   effects: {
     // Màn mở: Long – Phụng 3D -> cửa kéo đóng dấu L&H -> tự mở sau autoOpenAfter ms (khách chạm thì mở ngay)
-    //   style: 'long-phung' (mặc định) | 'chim' | 'cay' | 'tim'. Xem thử: ?mo=long-phung
+    //   style: 'long-phung' (khối vàng 3D) | 'long-phung-2d' (tranh ép kim 2D) | 'chim' | 'cay' | 'tim'. Xem thử: ?mo=long-phung-2d
+    //   tone (nền cảnh Long – Phụng): 'xanh' hợp tông thiệp | 'luc-bao' xanh lục bảo như bìa mẫu
     opening: {
-      enabled: true, style: 'long-phung', sceneSpeed: 1, autoOpenAfter: 2500, doorMs: 1900,
+      enabled: true, style: 'long-phung', tone: 'xanh', sceneSpeed: 1, autoOpenAfter: 2500, doorMs: 1900,
       words: ['Duyên lành hội ngộ', 'Tình yêu kết trái\nHạnh phúc đơm hoa', 'Trăm năm hạnh phúc'],
     },
     reveal: { enabled: true, speed: 1, threshold: 0.08, rootMargin: '0px 0px -8% 0px' },
@@ -134,7 +143,7 @@ window.CONFIG = {
     },
     toss: { enabled: true, doubleTap: true, everySeconds: 25 },
     filmSeconds: 3,
-    falling: { type: 'tulips', colors: ['#ffffff', '#e4f1e8', '#b9d8c4', '#7fae94'], count: null },
+    falling: { type: 'tulips', colors: ['#ffffff', '#e4ebf1', '#b9cbd8', '#7f9aae'], count: null },
     autoScroll: { enabled: true, pxPerSecond: 50, startAfter: 1200, resumeAfter: 2000 },
   },
 

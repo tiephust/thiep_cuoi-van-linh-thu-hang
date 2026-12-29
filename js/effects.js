@@ -2,14 +2,14 @@
    chars: ký tự ('heart' = trái tim vẽ vector) · size: [nhỏ, lớn] px · speed: tốc độ rơi · drift: độ lượn ngang */
 (function () {
   const TYPES = {
-    tulips: { chars: ['petal'], colors: ['#277753', '#56b489', '#dfece7', '#ffffff', '#d5dbe0'], count: 18, size: [13, 24], speed: [0.5, 1.15], drift: [-0.5, 0.5], rotate: true, opacity: 0.8 },
-    hearts: { chars: ['♥', 'heart', '♡'], colors: ['#6dc69d', '#54b185', '#b6dac9', '#4c9d76'], count: 20, size: [12, 24], speed: [0.6, 1.4], drift: [-0.4, 0.4], rotate: false, opacity: 0.7 },
-    petals: { chars: ['✿', '❀', '🌸'], colors: ['#d0eadd', '#b7decb', '#c7e7d8', '#76c8a1', '#dceee5'], count: 22, size: [10, 20], speed: [0.5, 1.2], drift: [-0.6, 0.6], rotate: true, opacity: 0.65 },
+    tulips: { chars: ['petal'], colors: ['#275477', '#568bb4', '#dfe6ec', '#ffffff', '#d5dbe0'], count: 18, size: [13, 24], speed: [0.5, 1.15], drift: [-0.5, 0.5], rotate: true, opacity: 0.8 },
+    hearts: { chars: ['♥', 'heart', '♡'], colors: ['#6d9fc6', '#5489b1', '#b6cada', '#4c7a9d'], count: 20, size: [12, 24], speed: [0.6, 1.4], drift: [-0.4, 0.4], rotate: false, opacity: 0.7 },
+    petals: { chars: ['✿', '❀', '🌸'], colors: ['#d0dfea', '#b7cdde', '#c7d9e7', '#76a4c8', '#dce6ee'], count: 22, size: [10, 20], speed: [0.5, 1.2], drift: [-0.6, 0.6], rotate: true, opacity: 0.65 },
     rings: { chars: ['💍', '◯'], colors: ['#c9a84c', '#e2c060', '#d4af37', '#b8960c'], count: 14, size: [14, 22], speed: [0.4, 0.9], drift: [-0.3, 0.3], rotate: true, opacity: 0.6 },
     butterflies: { chars: ['🦋', '✦'], colors: ['#9b7fd4', '#c9a8e8', '#7a5cb0', '#b890d0'], count: 14, size: [14, 24], speed: [0.4, 0.8], drift: [-0.8, 0.8], rotate: false, opacity: 0.65 },
     snow: { chars: ['❄', '❅', '❆', '·', '•'], colors: ['#ffffff', '#e8f4ff', '#d0e8ff', '#c0d8f0'], count: 30, size: [8, 18], speed: [0.5, 1.1], drift: [-0.3, 0.3], rotate: true, opacity: 0.6 },
     stars: { chars: ['✦', '✧', '⋆', '✩', '★'], colors: ['#ffe066', '#ffd700', '#fff0a0', '#ffc060', '#fffacd'], count: 24, size: [8, 18], speed: [0.3, 0.8], drift: [-0.2, 0.2], rotate: true, opacity: 0.65 },
-    leaves: { chars: ['🍂', '🍁'], colors: ['#d4811e', '#2d806b', '#e8a040', '#267a63', '#e89030'], count: 18, size: [12, 22], speed: [0.5, 1.1], drift: [-0.5, 0.5], rotate: true, opacity: 0.7 },
+    leaves: { chars: ['🍂', '🍁'], colors: ['#d4811e', '#2d5c80', '#e8a040', '#26567a', '#e89030'], count: 18, size: [12, 22], speed: [0.5, 1.1], drift: [-0.5, 0.5], rotate: true, opacity: 0.7 },
   };
   const rand = (a, b) => Math.random() * (b - a) + a;
   const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -62,9 +62,9 @@
           ctx.moveTo(0, 1);
           ctx.bezierCurveTo(-0.85, 0.55, -0.75, -0.5, 0, -1);
           ctx.bezierCurveTo(0.75, -0.5, 0.85, 0.55, 0, 1);
-          ctx.shadowColor = 'rgba(18,57,39,.28)'; ctx.shadowBlur = 3;
+          ctx.shadowColor = 'rgba(18,40,57,.28)'; ctx.shadowBlur = 3;
           ctx.fill();
-          ctx.shadowBlur = 0; ctx.globalAlpha *= 0.35; ctx.strokeStyle = '#1b5138'; ctx.lineWidth = 0.05;
+          ctx.shadowBlur = 0; ctx.globalAlpha *= 0.35; ctx.strokeStyle = '#5486ad'; ctx.lineWidth = 0.05;
           ctx.beginPath(); ctx.moveTo(0, 0.85); ctx.quadraticCurveTo(0.1, 0, 0, -0.8); ctx.stroke();
         } else if (p.char === 'heart') {
           ctx.scale(1.1 * p.size, 1.1 * p.size);

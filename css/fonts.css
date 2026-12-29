@@ -1,6 +1,7 @@
 /* Font dùng trong thiệp. Đổi font: thay file trong assets/fonts rồi sửa src bên dưới. */
 @font-face{font-family:lora;src:url(../assets/fonts/lora-400.ttf) format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:lora;src:url(../assets/fonts/lora-500.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:lora;src:url(../assets/fonts/lora-700.ttf) format("truetype");font-weight:700;font-display:swap}
 @font-face{font-family:cormorant;src:url(../assets/fonts/cormorant.woff2) format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:pinyon;src:url(../assets/fonts/pinyon-script.woff2) format("woff2");font-display:swap}
 @font-face{font-family:imperial;src:url(../assets/fonts/imperial-script.woff2) format("woff2");font-display:swap}
@@ -17,6 +18,6 @@
   --font-g4-ergisa:"cormorant","lora",serif;        /* tiêu đề, đếm ngược */
   --font-g4-high-spirited:"pinyon",cursive;         /* chữ viết tay */
   --font-script:"pinyon",cursive;
-  --font-mono:"monsieur","pinyon",cursive;          /* chữ lồng T & A */
+  --font-mono:"monsieur","pinyon",cursive;          /* chữ lồng L & H */
   --font-inter:"Inter",Arial,sans-serif;
 }

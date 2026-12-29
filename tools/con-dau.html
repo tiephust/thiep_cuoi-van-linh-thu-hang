@@ -11,8 +11,8 @@ input{width:3em;font:inherit;text-align:center;padding:6px}button{font:inherit;p
 </style>
 </head>
 <body>
-<b>Con dấu sáp.</b> Chữ 1 <input id="a" value="T" maxlength="1"> Chữ 2 <input id="b" value="A" maxlength="1">
-Màu sáp <input id="c" type="color" value="#8c1226"> <button id="go">Vẽ lại</button> <button id="dl">Tải ảnh</button>
+<b>Con dấu sáp.</b> Chữ 1 <input id="a" value="L" maxlength="1"> Chữ 2 <input id="b" value="H" maxlength="1">
+Màu sáp <input id="c" type="color" value="#5b8db6"> <button id="go">Vẽ lại</button> <button id="dl">Tải ảnh</button>
 <p>Tải về rồi chép đè vào <code>assets/theme/seal.webp</code>. Nhớ đổi cả <code>monogram</code> trong config.js.</p>
 <canvas id="cv" width="640" height="640"></canvas>
 <script>
@@ -31,8 +31,9 @@ async function draw() {
     g.fillText(ch, x - cx, y + cy); g.strokeText(ch, x - cx, y + cy);
   };
   g.fillStyle = g.strokeStyle = '#fff'; g.lineWidth = 5; g.lineJoin = g.lineCap = 'round';
-  letter(el('a').value, 228, N / 2 - 46, N / 2 - 22);
-  letter(el('b').value, 228, N / 2 + 46, N / 2 + 28);
+  letter(el('a').value, 126, N / 2 - 94, N / 2);
+  letter(el('b').value, 122, N / 2 + 82, N / 2);
+  g.lineWidth = 3; letter('&', 60, N / 2 - 13, N / 2 + 8);
   const soft = document.createElement('canvas'); soft.width = soft.height = N;
   const gs = soft.getContext('2d', { willReadFrequently: true });
   gs.filter = 'blur(2.2px)'; gs.drawImage(m, 0, 0);
@@ -68,8 +69,8 @@ async function draw() {
     const k = L[i * 4 + 3] / 255;
     const shade = .34 + .82 * dif - .12 * (1 - smooth(.6, .78, d)) * (1 - k);
     for (let c = 0; c < 3; c++) {
-      const wax = base[c] * shade + sp * .8;
-      const silver = [.93, .92, .93][c] * (.42 + .68 * dif) + sp * .55;
+      const wax = base[c] * shade + sp * .7;
+      const silver = [1, .955, .89][c] * (.56 + .6 * dif) + sp * .4;
       img.data[i * 4 + c] = 255 * Math.min(1, wax * (1 - k * .88) + silver * k * .88);
     }
     img.data[i * 4 + 3] = 255 * (1 - smooth(.985, 1.005, d));

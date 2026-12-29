@@ -15,6 +15,10 @@
     return `<div class="reveal reveal-${type} ${cls || ''}" data-reveal="${type}" ` +
       `style="--gb-reveal-delay:${Math.round(delay / k)}ms;--gb-reveal-duration:${Math.round(duration / k)}ms">${html}</div>`;
   };
+  /* Địa chỉ: mỗi cụm giữa hai dấu phẩy giữ trên một dòng (không tách "P. / Quế Võ") */
+  const keep = (t) => esc(t).split(/(,\s*)/).map((x, i) => i % 2 ? x : x.replace(/ /g, '\u00a0')).join('');
+  /* Âm lịch: không để "Ngọ)" rơi một mình xuống dòng */
+  const lunarKeep = (t) => t.replace(/năm (\S+) (\S+)\)$/, 'năm\u00a0$1\u00a0$2)');
   /* Ảnh cắt theo điểm lấy nét trong config.focus */
   const photo = (src, alt = '', attrs = 'loading="lazy"') =>
     `<img src="${esc(src)}" alt="${esc(alt)}" data-focal ${attrs}>`;
@@ -23,7 +27,7 @@
     <section id="home" class="card-section hero-section" data-focal-bg="${esc(C.hero.image)}">
       <div class="hero-overlay"></div>
       <div class="card-banner-inner">
-        <div><h1 class="wedding-text font1">${esc(C.hero.title)}</h1></div>
+        <div><h1 class="wedding-text">${esc(C.hero.title)}</h1></div>
         <div class="wedding-name-wrapper">
           ${C.hero.tagline ? `<p class="hero-tagline">${esc(C.hero.tagline)}</p>` : ''}
           <div class="wedding-name" data-fit='{"min":0.5}'>
@@ -40,7 +44,7 @@
       <div class="card-countdown-inner">
         ${reveal('soft-scale', 0, 1750, 'logo', `
           <svg class="mono-logo" viewBox="0 0 300 190" role="img" aria-label="${esc(C.monogram.join(' & '))}">
-            <text x="98" y="122" class="ml a">${esc(C.monogram[0])}</text><text x="206" y="136" class="ml b">${esc(C.monogram[1])}</text>
+            <text x="52" y="126" class="ml a">${esc(C.monogram[0])}</text><text x="140" y="124" class="ml amp">&amp;</text><text x="244" y="126" class="ml b">${esc(C.monogram[1])}</text>
           </svg>`)}
         ${reveal('fade-up', 90, 1650, '', `<h3 class="pre-line">${esc(C.countdown.heading)}</h3>`)}
         ${reveal('fade-up', 190, 1700, '', `
@@ -53,7 +57,7 @@
         ${reveal('rotate-right', 120, 2000, 'envelope-wrap', `
           <div class="envelope-photo">
             <div class="env-flora">${App.flora('bo')}</div>
-            <svg class="env-back" viewBox="0 0 600 900" aria-hidden="true"><path d="M14,500 L262,214 Q300,180 338,214 L586,500 Z" fill="#f2f5f3" stroke="#d4dbd6"/><path d="M42,500 L270,236 Q300,208 330,236 L558,500 Z" fill="#1b5138"/><rect x="14" y="498" width="572" height="376" rx="8" fill="#15422d"/></svg>
+            <svg class="env-back" viewBox="0 0 600 900" aria-hidden="true"><path d="M14,500 L262,214 Q300,180 338,214 L586,500 Z" fill="#f2f4f5" stroke="#d4d8db"/><path d="M42,500 L270,236 Q300,208 330,236 L558,500 Z" fill="#5486ad"/><rect x="14" y="498" width="572" height="376" rx="8" fill="#477aa2"/></svg>
             <div class="env-liner">${App.flora('bong')}${App.flora('bong')}${App.flora('bong')}</div>
             <div class="envelope-picture picture-one">${photo(C.countdown.envelopeImages[0], 'Khoảnh khắc của cặp đôi')}</div>
             <div class="envelope-picture picture-two">${photo(C.countdown.envelopeImages[1], 'Khoảnh khắc của cặp đôi')}</div>
@@ -74,10 +78,10 @@
       <div class="label">${esc(f.label)}</div>
       ${f.father ? `<div class="fam-title">Ông</div><div data-fit-item class="parent-name">${esc(f.father)}</div>` : ''}
       ${f.mother ? `<div class="fam-title">Bà</div><div data-fit-item class="parent-name">${esc(f.mother)}</div>` : ''}
-      ${f.address && f.map === false ? `<div class="family-address no-map"><span>${esc(f.address)}</span></div>` : ''}
+      ${f.address && f.map === false ? `<div class="family-address no-map"><span>${keep(f.address)}</span></div>` : ''}
       ${f.address && f.map !== false ? `<a class="map-link" href="${esc(f.map || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(f.address))}"
         target="_blank" rel="noreferrer" aria-label="Chỉ đường tới ${esc(f.label)}: ${esc(f.address)}"><span class="family-address">
-        <span class="pin-hop">${icon('pin', 34)}<i></i></span><span>${esc(f.address)}</span><b class="pin-go">Chỉ đường</b></span></a>` : ''}
+        <span class="pin-hop">${icon('pin', 34)}<i></i></span><span>${keep(f.address)}</span><b class="pin-go">Chỉ đường</b></span></a>` : ''}
     </div>`);
 
   const eventBlock = (e) => {
@@ -89,9 +93,9 @@
       </div>
       <div class="ticket-body">
         <div class="event-title">${esc(e.name)}</div>
-        <div class="lunar-date">${App.lunar(e.date)}</div>
+        <div class="lunar-date">${lunarKeep(App.lunar(e.date))}</div>
         ${e.map ? `<a class="hotel" href="${esc(e.map)}" target="_blank" rel="noreferrer">${icon('pin', 15)}<span>${esc(venue)}</span></a>` : `<div class="hotel">${esc(venue)}</div>`}
-        ${rest.length ? `<div class="address">${esc(rest.join('\n'))}</div>` : ''}
+        ${rest.length ? `<div class="address">${rest.map(keep).join('\n')}</div>` : ''}
       </div>`);
   };
 
@@ -157,10 +161,10 @@
         <div class="groom-bride" data-fit-group='{"min":0.5}'>
           <div class="person-row">
             ${reveal('rotate-left', 0, 2000, 'person-photo-reveal', `<div class="person-photo">${photo(a.img, 'Ảnh ' + a.label.toLowerCase() + ' ' + a.name)}</div>`)}
-            ${reveal('from-right', 150, 1850, 'person-info', `<div class="person-info-inner"><div class="label font1">${a.label}</div><div data-fit-item class="name">${esc(a.name)}</div></div>`)}
+            ${reveal('from-right', 150, 1850, 'person-info', `<div class="person-info-inner"><div class="label">${a.label}</div><div data-fit-item class="name font1">${esc(a.name)}</div></div>`)}
           </div>
           <div class="person-row reverse">
-            ${reveal('from-left', 130, 1850, 'person-info', `<div class="person-info-inner"><div class="label font1">${b.label}</div><div data-fit-item class="name">${esc(b.name)}</div></div>`)}
+            ${reveal('from-left', 130, 1850, 'person-info', `<div class="person-info-inner"><div class="label">${b.label}</div><div data-fit-item class="name font1">${esc(b.name)}</div></div>`)}
             ${reveal('rotate-right', 0, 2000, 'person-photo-reveal', `<div class="person-photo">${photo(b.img, 'Ảnh ' + b.label.toLowerCase() + ' ' + b.name)}</div>`)}
           </div>
         </div>
@@ -198,12 +202,11 @@
     <section class="card-section gallery-section card-gallery">
       <div class="gallery-header">
         <div class="gallery-person gallery-person-left">
-          ${reveal('from-left', 100, 1850, 'gallery-info', '<div class="label font1">The</div><div class="name">Album</div>')}
+          ${reveal('fade-up', 100, 1850, 'gallery-info', '<h2 class="album-title font1">The<br>Album<br>of Love</h2>')}
           ${reveal('rotate-left', 0, 2000, 'gallery-image-reveal', big(0, 'tilted-right'))}
         </div>
         <div class="gallery-person gallery-person-right">
           ${reveal('rotate-right', 0, 2000, 'gallery-image-reveal', big(1, 'tilted-left'))}
-          ${reveal('from-right', 120, 1850, 'gallery-info', '<div class="name">Of<br>Love</div>')}
         </div>
       </div>
       <div class="gallery-header-background">${App.flora('bui')}</div>
@@ -216,7 +219,7 @@
     <section class="card-section comments-section card-comments">
       ${App.flora('hang', 'fl-foot')}
       <div class="inner">
-        ${reveal('fade-up', 0, 1700, '', `<h2 class="card-section-title font1">${esc(C.guestbook.title)}</h2>`)}
+        ${reveal('fade-up', 0, 1700, '', `<h2 class="card-section-title">${esc(C.guestbook.title)}</h2>`)}
         ${reveal('fade-up', 110, 1700, '', `<p class="card-section-subtitle">${esc(C.guestbook.subtitle)}</p>`)}
         ${reveal('soft-scale', 180, 1850, 'guestbook-shell', `
           <div class="guestbook-board-heading"><span>Những dấu yêu ở lại</span><small id="gb-count">0 chữ ký</small></div>
@@ -267,7 +270,8 @@
       ${reveal('fade-up', 0, 1850, 'footer-content', `
         <h2 class="footer-thank-you">${esc(C.footer.title)}</h2>
         ${C.footer.message ? `<p class="footer-tagline">${esc(C.footer.message)}</p>` : ''}
-        <p class="footer-names" data-fit='{"min":0.55}'>${esc(N1)} &amp; ${esc(N2)} · ${App.formatDate(C.countdown.date)}</p>`)}
+        <p class="footer-names" data-fit='{"min":0.55}'>${esc(N1)} &amp; ${esc(N2)}</p>
+        <p class="footer-date">${App.formatDate(C.countdown.date)}</p>`)}
     </footer>`;
 
   App.render = () => {

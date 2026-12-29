@@ -10,18 +10,18 @@
   function pencil(x, px, py, lift, tilt) { // đầu chì đặt tại (px, py)
     x.save();
     x.globalAlpha = 0.2; x.translate(px + 4 + lift * 0.5, py + 3 + lift); x.rotate(tilt + 0.1);
-    x.fillStyle = '#0e2c1f'; x.beginPath(); x.moveTo(0, 0); x.lineTo(20, -5); x.lineTo(112, -4); x.lineTo(112, 5); x.lineTo(20, 5); x.fill();
+    x.fillStyle = '#0e1f2c'; x.beginPath(); x.moveTo(0, 0); x.lineTo(20, -5); x.lineTo(112, -4); x.lineTo(112, 5); x.lineTo(20, 5); x.fill();
     x.restore();
     x.save(); x.translate(px, py - lift); x.rotate(tilt);
     const body = x.createLinearGradient(0, -7, 0, 7);
-    for (const [o, c] of [[0, '#46a279'], [0.34, '#46a279'], [0.35, '#266e4d'], [0.68, '#266e4d'], [0.69, '#184c34']]) body.addColorStop(o, c);
+    for (const [o, c] of [[0, '#467aa2'], [0.34, '#467aa2'], [0.35, '#264f6e'], [0.68, '#264f6e'], [0.69, '#36658b']]) body.addColorStop(o, c);
     x.fillStyle = body; x.fillRect(24, -6.5, 72, 13);
     x.fillStyle = '#e9cfae'; x.beginPath(); x.moveTo(6, -1.8); x.lineTo(25, -6.5); x.quadraticCurveTo(21, -3.5, 25, -2.2); x.quadraticCurveTo(21, 0, 25, 2.2); x.quadraticCurveTo(21, 4, 25, 6.5); x.lineTo(6, 1.8); x.closePath(); x.fill();
     x.fillStyle = '#2c2228'; x.beginPath(); x.moveTo(0, 0); x.lineTo(7, -2); x.lineTo(7, 2); x.closePath(); x.fill();
     const f = x.createLinearGradient(0, -7, 0, 7);
     f.addColorStop(0, '#f4f6f8'); f.addColorStop(0.5, '#b8c0c7'); f.addColorStop(1, '#8c959d');
     x.fillStyle = f; x.fillRect(96, -6.8, 10, 13.6);
-    x.fillStyle = '#dfede1'; x.beginPath(); x.moveTo(106, -6); x.quadraticCurveTo(118, -6, 118, 0); x.quadraticCurveTo(118, 6, 106, 6); x.fill();
+    x.fillStyle = '#dfe7ed'; x.beginPath(); x.moveTo(106, -6); x.quadraticCurveTo(118, -6, 118, 0); x.quadraticCurveTo(118, 6, 106, 6); x.fill();
     x.restore();
   }
 
@@ -123,7 +123,7 @@
     const paintArt = (branch) => {
       a.setTransform(Q, 0, 0, Q, 0, 0); a.clearRect(0, 0, R0 * 2, R0 * 1.2);
       const g = a.createRadialGradient(cx, cy, R0 * 0.36, cx, cy, R0);
-      g.addColorStop(0, '#1f5d41'); g.addColorStop(0.6, '#277753'); g.addColorStop(1, '#338761');
+      g.addColorStop(0, '#1f425d'); g.addColorStop(0.6, '#275477'); g.addColorStop(1, '#336387');
       a.save();
       a.beginPath(); a.arc(cx, cy, R0, UP + A0, UP - A0); a.arc(cx, cy, R0 * 0.37, UP - A0, UP + A0, true); a.closePath();
       a.fillStyle = g; a.fill(); a.clip();
@@ -133,13 +133,13 @@
         a.save(); a.translate(cx * 2, 0); a.scale(-1, 1); a.drawImage(branch, cx - R0 * 0.99, cy - R0 * 0.98, w, h); a.restore();
       }
       a.restore();
-      ring(R0 - 2, 3, '#ebf3ed'); ring(R0 - 8, 0.9, '#d9e9e3'); ring(R0 * 0.37 + 2, 2, '#ebf3ed'); ring(R0 * 0.37 + 7, 0.8, '#d9e9e3');
-      a.fillStyle = '#f4f9f8'; a.beginPath(); a.arc(cx, cy - R0 * 0.7, R0 * 0.17, 0, TAU); a.fill();
-      a.strokeStyle = '#298059'; a.lineWidth = 1; a.beginPath(); a.arc(cx, cy - R0 * 0.7, R0 * 0.145, 0, TAU); a.stroke();
-      a.fillStyle = '#277753'; a.font = `700 ${R0 * 0.19}px serif`; a.textAlign = 'center'; a.textBaseline = 'middle'; a.fillText('囍', cx, cy - R0 * 0.69);
+      ring(R0 - 2, 3, '#ebf0f3'); ring(R0 - 8, 0.9, '#d9e2e9'); ring(R0 * 0.37 + 2, 2, '#ebf0f3'); ring(R0 * 0.37 + 7, 0.8, '#d9e2e9');
+      a.fillStyle = '#f4f7f9'; a.beginPath(); a.arc(cx, cy - R0 * 0.7, R0 * 0.17, 0, TAU); a.fill();
+      a.strokeStyle = '#295a80'; a.lineWidth = 1; a.beginPath(); a.arc(cx, cy - R0 * 0.7, R0 * 0.145, 0, TAU); a.stroke();
+      a.fillStyle = '#275477'; a.font = `700 ${R0 * 0.19}px serif`; a.textAlign = 'center'; a.textBaseline = 'middle'; a.fillText('囍', cx, cy - R0 * 0.69);
     };
     // cành đào trắng in trên giấy quạt
-    const svg = App.flora('canhDao').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="570" ').replace('>', '><style>path{fill:none;stroke-linecap:round;stroke-linejoin:round}.fl-red{stroke:#f4faf8}.fl-silver{stroke:#cae2d8}.fl-fill{fill:#226c4b}.fl-red.fl-fill{fill:#51b489}.fl-soft{opacity:.4;fill:none}.fl-hatch{opacity:.5;fill:none}.fl-dot{fill:#fff}</style>');
+    const svg = App.flora('canhDao').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="570" ').replace('>', '><style>path{fill:none;stroke-linecap:round;stroke-linejoin:round}.fl-red{stroke:#f4f7fa}.fl-silver{stroke:#cad8e2}.fl-fill{fill:#224c6c}.fl-red.fl-fill{fill:#5189b4}.fl-soft{opacity:.4;fill:none}.fl-hatch{opacity:.5;fill:none}.fl-dot{fill:#fff}</style>');
     paintArt(null);
     load('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)).then((i) => i && paintArt(i));
 
@@ -150,21 +150,21 @@
       for (let i = N - 1; i >= 0; i--) {
         const from = A0 + w * (i + 0.5), to = A0 + w * 0.5 + i * 0.006;
         x.save(); x.rotate(from + (to - from) * fold);
-        x.fillStyle = i % 2 ? '#dfeae7' : '#c7d8d3'; // nan
+        x.fillStyle = i % 2 ? '#dfe5ea' : '#c7d1d8'; // nan
         x.beginPath(); x.moveTo(-2.2, 8); x.lineTo(-R0 * 0.026, -R0 * 0.4); x.lineTo(R0 * 0.026, -R0 * 0.4); x.lineTo(2.2, 8); x.fill();
         x.save(); // giấy
         x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, R0 + 1, UP - w / 2 - 0.004, UP + w / 2 + 0.004); x.closePath(); x.clip();
         x.rotate(-from); x.drawImage(art, -cx, -cy, art.width / Q, art.height / Q);
         x.restore();
         const g = x.createLinearGradient((-R0 * w) / 2, 0, (R0 * w) / 2, 0), dk = 0.16 + 0.3 * Math.sin(Math.PI * fold); // nếp gấp sáng tối
-        g.addColorStop(0, `rgba(50,0,8,${dk})`); g.addColorStop(0.5, 'rgba(242,249,247,.1)'); g.addColorStop(1, `rgba(50,0,8,${dk * 0.4})`);
+        g.addColorStop(0, `rgba(20,48,74,${dk})`); g.addColorStop(0.5, 'rgba(242,246,249,.1)'); g.addColorStop(1, `rgba(20,48,74,${dk * 0.4})`);
         x.fillStyle = g; x.beginPath(); x.arc(0, 0, R0, UP - w / 2, UP + w / 2); x.arc(0, 0, R0 * 0.37, UP + w / 2, UP - w / 2, true); x.fill();
         x.restore();
       }
       for (const e of [A0 - 0.012, A0 + (SPAN + 0.012) * (1 - fold)]) { // hai nan cái
         x.save(); x.rotate(e);
         const g = x.createLinearGradient(-5, 0, 5, 0);
-        g.addColorStop(0, '#a9bdad'); g.addColorStop(0.45, '#f7fcfb'); g.addColorStop(1, '#94ab98');
+        g.addColorStop(0, '#a9b4bd'); g.addColorStop(0.45, '#f7fafc'); g.addColorStop(1, '#94a1ab');
         x.fillStyle = g; x.beginPath(); x.moveTo(-2.6, 10); x.lineTo(-4.6, -R0 - 2); x.quadraticCurveTo(0, -R0 - 6, 4.6, -R0 - 2); x.lineTo(2.6, 10); x.fill();
         x.restore();
       }
@@ -174,17 +174,17 @@
     }
     function tassel(px, py, t, alpha) {
       const s = Math.sin(t * 1.8) * 7;
-      x.save(); x.globalAlpha = alpha; x.translate(px, py); x.strokeStyle = '#298059'; x.lineWidth = 1.6; x.lineCap = 'round';
+      x.save(); x.globalAlpha = alpha; x.translate(px, py); x.strokeStyle = '#295a80'; x.lineWidth = 1.6; x.lineCap = 'round';
       x.beginPath(); x.moveTo(0, 8); x.quadraticCurveTo(s * 0.2, 22, s * 0.6, 32); x.stroke();
-      x.fillStyle = '#277753'; x.beginPath(); x.arc(s * 0.6, 34, 4.4, 0, TAU); x.fill();
+      x.fillStyle = '#275477'; x.beginPath(); x.arc(s * 0.6, 34, 4.4, 0, TAU); x.fill();
       for (let i = -4; i <= 4; i++) { x.beginPath(); x.moveTo(s * 0.6, 37); x.quadraticCurveTo(s * 0.8 + i * 1.4, 52, s * 1.2 + i * 1.5, 72 - Math.abs(i)); x.stroke(); }
       x.restore();
     }
     const silk = mk(W * d, H * d); // nền lụa trắng hoa văn sóng phía sau quạt
     {
       const c = silk.getContext('2d'), g = c.createRadialGradient(W / 2, H / 2, 10, W / 2, H / 2, H * 0.7);
-      c.scale(d, d); g.addColorStop(0, '#fffdfb'); g.addColorStop(1, '#dfe7e1');
-      c.fillStyle = g; c.fillRect(0, 0, W, H); c.strokeStyle = 'rgba(126,168,149,.26)'; c.lineWidth = 1;
+      c.scale(d, d); g.addColorStop(0, '#fffdfb'); g.addColorStop(1, '#dfe4e7');
+      c.fillStyle = g; c.fillRect(0, 0, W, H); c.strokeStyle = 'rgba(126,150,168,.26)'; c.lineWidth = 1;
       for (let j = 0; j < H / 20 + 2; j++) for (let i = -1; i < W / 40 + 1; i++) for (const r of [20, 13, 6]) { c.beginPath(); c.arc(i * 40 + (j % 2) * 20, j * 20, r, Math.PI, TAU); c.stroke(); }
     }
     const base = (cover) => { x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H); if (cover) x.drawImage(silk, 0, 0, W, H); };

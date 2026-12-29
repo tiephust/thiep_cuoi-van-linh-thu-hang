@@ -8,12 +8,12 @@
   /* Túi phong thư dùng ở phần đếm ngược */
   App.envelope = {
     pocket: (w, h) => `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
-      <defs><linearGradient id="pkL" x1="0" x2="1"><stop offset="0" stop-color="#f7f5f3"/><stop offset="1" stop-color="#e6e9e7"/></linearGradient>
-      <linearGradient id="pkR" x1="1" x2="0"><stop offset="0" stop-color="#f5f3f1"/><stop offset="1" stop-color="#e4e7e5"/></linearGradient>
+      <defs><linearGradient id="pkL" x1="0" x2="1"><stop offset="0" stop-color="#f7f5f3"/><stop offset="1" stop-color="#e6e8e9"/></linearGradient>
+      <linearGradient id="pkR" x1="1" x2="0"><stop offset="0" stop-color="#f5f3f1"/><stop offset="1" stop-color="#e4e6e7"/></linearGradient>
       <linearGradient id="pkB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfcfb"/><stop offset="1" stop-color="#f1eeeb"/></linearGradient></defs>
       <path d="M0,0 L${w * 0.52},${h * 0.5} L0,${h} Z" fill="url(#pkL)"/><path d="M${w},0 L${w * 0.48},${h * 0.5} L${w},${h} Z" fill="url(#pkR)"/>
-      <path d="M0,${h} L${w * 0.44},${h * 0.43} Q${w * 0.5},${h * 0.37} ${w * 0.56},${h * 0.43} L${w},${h} Z" fill="#7c867e" opacity=".28" transform="translate(0 -5)"/>
-      <path d="M0,${h} L${w * 0.44},${h * 0.44} Q${w * 0.5},${h * 0.38} ${w * 0.56},${h * 0.44} L${w},${h} Z" fill="url(#pkB)" stroke="#d1d7d3" stroke-width="1"/></svg>`,
+      <path d="M0,${h} L${w * 0.44},${h * 0.43} Q${w * 0.5},${h * 0.37} ${w * 0.56},${h * 0.43} L${w},${h} Z" fill="#7c8286" opacity=".28" transform="translate(0 -5)"/>
+      <path d="M0,${h} L${w * 0.44},${h * 0.44} Q${w * 0.5},${h * 0.38} ${w * 0.56},${h * 0.44} L${w},${h} Z" fill="url(#pkB)" stroke="#d1d4d7" stroke-width="1"/></svg>`,
   };
 
   const word = (k) => App.esc(op.words?.[k] || '');
@@ -54,7 +54,7 @@
 
     const root = App.$('#op'), $ = (s) => App.$(s, root);
     const doors = $('.op-doors'), L = $('.dr-l'), R = $('.dr-r'), seal = $('.dr-seal'), words = App.$$('.op-words p', root);
-    const style = ['long-phung', 'chim', 'cay', 'tim'].includes(q.get('mo')) ? q.get('mo') : op.style || 'long-phung';
+    const style = ['long-phung', 'long-phung-2d', 'chim', 'cay', 'tim'].includes(q.get('mo')) ? q.get('mo') : op.style || 'long-phung';
     let gl = null, shown = false, opening = false, closed = false, auto = 0, ready = false, wanted = false;
 
     const showDoors = async () => {

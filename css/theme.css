@@ -10,14 +10,14 @@
   --gb-paper-tear-overlay: url("../assets/theme/paper-tear-overlay.png");
 }
 .root {
-  --color-primary: #215d42;
-  --color-primary-raw: 33, 93, 66;
+  --color-primary: #2c5b80;
+  --color-primary-raw: 44, 91, 128;
   --gb-text-body: 16px;
   --gb-text-small: 14px;
   --gb-text-label: 13px;
   --gb-text-meta: 12px;
   min-width: 320px;
-  background: #091c13;
+  background: #24496a;
 }
 .root,
 .root *,
@@ -46,7 +46,7 @@
   text-decoration: none;
 }
 .root ::selection {
-  background: #215d424d;
+  background: #2c5b804d;
 }
 .invitation-page {
   min-height: 100vh;
@@ -175,7 +175,7 @@
 }
 .event-title,
 .venue-label {
-  color: #334f42;
+  color: #33434f;
   font-size: 0.8rem;
 }
 .hotel {
@@ -264,7 +264,7 @@
   overflow: hidden;
 }
 .gallery-image-crop {
-  background: #e7f2e9;
+  background: #e7edf2;
   width: 100%;
   height: 100%;
   overflow: hidden;
@@ -310,11 +310,11 @@
 }
 .form-group input,
 .form-group textarea {
-  color: #174832;
+  color: #3a6a90;
   width: 100%;
   font-size: var(--gb-text-body);
   background: #ffffffdb;
-  border: 1px solid #215d4254;
+  border: 1px solid #2c5b8054;
   border-radius: 1px;
   outline: 0;
   transition:
@@ -333,17 +333,17 @@
 }
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-  color: #6f8871;
+  color: #6f7d88;
   opacity: 1;
 }
 .form-group input:focus,
 .form-group textarea:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px #215d4224;
+  box-shadow: 0 0 0 3px #2c5b8024;
 }
 .form-button {
   background: var(--color-primary);
-  color: #fff;
+  color: #f8f0e5;
   width: 100%;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -359,7 +359,7 @@
 }
 .form-button:hover {
   transform: translateY(-1px);
-  box-shadow: 0 5px 12px #0e2c1f29;
+  box-shadow: 0 5px 12px #0e1f2c29;
 }
 .form-message {
   color: var(--color-primary);
@@ -384,9 +384,9 @@
   display: flex;
 }
 .comment-item {
-  color: #334f42;
+  color: #33434f;
   font-size: var(--gb-text-small);
-  border-bottom: 1px solid #215d4233;
+  border-bottom: 1px solid #2c5b8033;
   gap: 3px;
   padding: 11px 0;
   display: grid;
@@ -404,10 +404,10 @@
 .guestbook-shell {
   text-align: left;
   background: #fffcf6d1;
-  border: 1px solid #215d4257;
+  border: 1px solid #2c5b8057;
   margin-top: 28px;
   padding: 13px;
-  box-shadow: 0 14px 34px #1748321a;
+  box-shadow: 0 14px 34px #3a6a901a;
 }
 .guestbook-board-heading {
   color: var(--color-primary);
@@ -421,7 +421,7 @@
   display: flex;
 }
 .guestbook-board-heading small {
-  color: #6f8871;
+  color: #6f7d88;
   font-size: var(--gb-text-meta);
   letter-spacing: 0.08em;
   font-weight: 400;
@@ -429,19 +429,19 @@
 .signature-board {
   -webkit-user-select: none;
   user-select: none;
-  background: #f4f9f5;
-  border: 1px solid #215d4247;
+  background: #f4f7f9;
+  border: 1px solid #2c5b8047;
   position: relative;
   overflow: hidden;
-  box-shadow: inset 0 0 26px #17483214;
+  box-shadow: inset 0 0 26px #3a6a9014;
 }
 .signature-board.placing {
   border-color: var(--color-primary);
   cursor: crosshair;
   touch-action: none;
   box-shadow:
-    0 0 0 3px #215d421f,
-    inset 0 0 26px #17483214;
+    0 0 0 3px #2c5b801f,
+    inset 0 0 26px #3a6a9014;
 }
 .signature-board-image {
   pointer-events: none;
@@ -450,7 +450,7 @@
 }
 .signature-board-wash {
   pointer-events: none;
-  background: #f9fcfa1f;
+  background: #f9fbfc1f;
   position: absolute;
   inset: 0;
 }
@@ -462,7 +462,7 @@
   transform: translate(-50%, -50%);
 }
 .board-signature img {
-  filter: drop-shadow(0 1px 1px #0e2c1f40);
+  filter: drop-shadow(0 1px 1px #0e1f2c40);
   width: 100%;
   height: auto;
 }
@@ -473,7 +473,7 @@
   padding: 1px;
 }
 .signature-board-empty {
-  color: #3e725aad;
+  color: #3e5b72ad;
   width: max-content;
   max-width: calc(100% - 40px);
   font-size: var(--gb-text-small);
@@ -488,11 +488,11 @@
 }
 .signature-board-hint {
   z-index: 4;
-  color: #fcfdfd;
+  color: #f8f0e5;
   width: max-content;
   font-size: var(--gb-text-meta);
   pointer-events: none;
-  background: #174832c7;
+  background: #3a6a90c7;
   border-radius: 20px;
   align-items: center;
   gap: 5px;
@@ -510,7 +510,7 @@
   color: var(--color-primary);
   cursor: pointer;
   background: #fffcf6e6;
-  border: 1px solid #215d4259;
+  border: 1px solid #2c5b8059;
   border-radius: 50%;
   place-items: center;
   padding: 0;
@@ -537,7 +537,7 @@
 .guestbook-start-button {
   border: 1px solid var(--color-primary);
   background: var(--color-primary);
-  color: #fff;
+  color: #f8f0e5;
   width: 100%;
   min-height: 45px;
   font-size: var(--gb-text-small);
@@ -554,17 +554,17 @@
 }
 .guestbook-start-button:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 7px 16px #1748322e;
+  box-shadow: 0 7px 16px #3a6a902e;
 }
 .guestbook-start-button:disabled {
   cursor: not-allowed;
   opacity: 0.62;
 }
 .signed-note {
-  color: #334f42;
+  color: #33434f;
   font-size: var(--gb-text-small);
   text-align: center;
-  background: #215d421a;
+  background: #2c5b801a;
   justify-content: center;
   align-items: center;
   gap: 7px;
@@ -575,18 +575,18 @@
 }
 .guestbook-workflow {
   background: #ffffffb8;
-  border: 1px solid #215d4247;
+  border: 1px solid #2c5b8047;
   margin-top: 13px;
 }
 .workflow-heading {
-  border-bottom: 1px solid #215d422e;
+  border-bottom: 1px solid #2c5b802e;
   justify-content: space-between;
   align-items: center;
   padding: 11px 13px;
   display: flex;
 }
 .workflow-heading > button {
-  color: #6f8871;
+  color: #6f7d88;
   background: 0 0;
   border: 0;
   place-items: center;
@@ -599,11 +599,11 @@
   display: flex;
 }
 .workflow-steps span {
-  color: #6f8871;
+  color: #6f7d88;
   width: 26px;
   height: 26px;
   font-size: var(--gb-text-meta);
-  border: 1px solid #215d4266;
+  border: 1px solid #2c5b8066;
   border-radius: 50%;
   place-items: center;
   display: grid;
@@ -611,7 +611,7 @@
 }
 .workflow-steps span:not(:last-child):after {
   content: "";
-  background: #215d424d;
+  background: #2c5b804d;
   width: 16px;
   height: 1px;
   position: absolute;
@@ -622,7 +622,7 @@
 .workflow-steps span.done {
   border-color: var(--color-primary);
   background: var(--color-primary);
-  color: #fff;
+  color: #f8f0e5;
 }
 .workflow-panel {
   padding: 17px 15px 15px;
@@ -636,19 +636,19 @@
   line-height: 1;
 }
 .workflow-panel > p {
-  color: #3e725a;
+  color: #3e5b72;
   font-size: var(--gb-text-small);
   margin: 9px 0 14px;
   line-height: 1.55;
 }
 .signature-pad {
   background: #fefdfc
-    repeating-linear-gradient(0deg, #0000, #0000 29px, #215d4214 30px);
-  border: 1px dashed #215d42c7;
+    repeating-linear-gradient(0deg, #0000, #0000 29px, #2c5b8014 30px);
+  border: 1px dashed #2c5b80c7;
   overflow: hidden;
 }
 .signature-pad.dark-pad {
-  background: #174832;
+  background: #3a6a90;
 }
 .signature-canvas {
   touch-action: none;
@@ -678,12 +678,12 @@
 .primary-button {
   border: 1px solid var(--color-primary);
   background: var(--color-primary);
-  color: #fff;
+  color: #f8f0e5;
 }
 .secondary-button {
   color: var(--color-primary);
   background: 0 0;
-  border: 1px solid #215d428c;
+  border: 1px solid #2c5b808c;
 }
 .primary-button:disabled,
 .secondary-button:disabled {
@@ -691,7 +691,7 @@
   opacity: 0.6;
 }
 .signature-size {
-  color: #3e725a;
+  color: #3e5b72;
   font-size: var(--gb-text-small);
   grid-template-columns: 1fr auto;
   align-items: center;
@@ -724,23 +724,23 @@
 }
 .comments-section .comment-item {
   background: #fffcf6b8;
-  border: 1px solid #215d4233;
+  border: 1px solid #2c5b8033;
   margin-top: 9px;
   padding: 13px 14px;
   display: block;
-  box-shadow: 0 5px 15px #1748320d;
+  box-shadow: 0 5px 15px #3a6a900d;
 }
 .comments-section .comment-item:first-child {
   margin-top: 0;
   padding-top: 13px;
 }
 .comments-section .comment-item:last-child {
-  border-bottom: 1px solid #215d4233;
+  border-bottom: 1px solid #2c5b8033;
   padding-bottom: 13px;
 }
 .comments-section .own-comment {
   border-left: 3px solid var(--color-primary);
-  background: #215d421a;
+  background: #2c5b801a;
 }
 .comment-item-header {
   justify-content: space-between;
@@ -761,12 +761,12 @@
   height: 28px;
 }
 .comment-item-header time {
-  color: #6f8871;
+  color: #6f7d88;
   font-size: var(--gb-text-meta);
   flex: none;
 }
 .comments-section .comment-item p {
-  color: #334f42;
+  color: #33434f;
   overflow-wrap: anywhere;
   margin: 7px 0 0;
   line-height: 1.65;
@@ -776,7 +776,7 @@
   color: var(--color-primary);
   font-size: var(--gb-text-label);
   background: #ffffff8a;
-  border: 1px solid #215d426b;
+  border: 1px solid #2c5b806b;
   justify-content: center;
   align-items: center;
   gap: 5px;
@@ -921,7 +921,7 @@
   50% {
     box-shadow:
       0 4px 8px #372e1e2b,
-      0 0 0 5px #215d4221;
+      0 0 0 5px #2c5b8021;
   }
 }
 @media (max-width: 480px) {
@@ -1055,7 +1055,7 @@
   isolation: isolate;
   color: var(--color-primary);
   letter-spacing: 0.06em;
-  border: 1px solid #215d426b;
+  border: 1px solid #2c5b806b;
   border-radius: 50%;
   place-items: center;
   margin: 0 auto;
@@ -1067,12 +1067,12 @@
 }
 .side-switch {
   background: #ffffff80;
-  border: 1px solid #215d4280;
+  border: 1px solid #2c5b8080;
   display: inline-flex;
   overflow: hidden;
 }
 .side-switch button {
-  color: #2e5644;
+  color: #2e4556;
   min-width: 103px;
   font-size: var(--gb-text-small);
   letter-spacing: 0.06em;
@@ -1083,7 +1083,7 @@
 }
 .side-switch button.active {
   background: var(--color-primary);
-  color: #fff;
+  color: #f8f0e5;
 }
 .guest-side-fields {
   grid-template-columns: 1fr 1fr;
@@ -1092,16 +1092,16 @@
   display: grid;
 }
 .guest-side-fields button {
-  color: #2e5644;
+  color: #2e4556;
   min-height: 36px;
   font-size: var(--gb-text-small);
   background: #fff9;
-  border: 1px solid #215d4254;
+  border: 1px solid #2c5b8054;
 }
 .guest-side-fields button.active {
   border-color: var(--color-primary);
   background: var(--color-primary);
-  color: #fff;
+  color: #f8f0e5;
 }
 .form-button:disabled {
   cursor: wait;
@@ -1117,13 +1117,13 @@
 }
 .rsvp-section {
   text-align: center;
-  background: linear-gradient(#f9fcfa, #e7f2e9);
+  background: linear-gradient(#f9fbfc, #e7edf2);
 }
 .rsvp-inner {
   padding: 63px 28px 69px;
 }
 .rsvp-eyebrow {
-  color: #334f42;
+  color: #33434f;
   font-size: var(--gb-text-label);
   letter-spacing: 0.17em;
   text-transform: uppercase;
@@ -1134,10 +1134,10 @@
 }
 .rsvp-card {
   background: #ffffffb8;
-  border: 1px solid #215d426b;
+  border: 1px solid #2c5b806b;
   margin-top: 29px;
   padding: 19px 16px;
-  box-shadow: 0 10px 24px #0e2c1f1a;
+  box-shadow: 0 10px 24px #0e1f2c1a;
 }
 .rsvp-options {
   grid-template-columns: 1fr 1fr;
@@ -1146,11 +1146,11 @@
   display: grid;
 }
 .rsvp-options button {
-  color: #334f42;
+  color: #33434f;
   min-height: 48px;
   font-size: var(--gb-text-small);
   background: #fff;
-  border: 1px solid #215d4261;
+  border: 1px solid #2c5b8061;
   justify-content: center;
   align-items: center;
   gap: 5px;
@@ -1160,16 +1160,16 @@
 .rsvp-options button.active {
   border-color: var(--color-primary);
   background: var(--color-primary);
-  color: #fff;
+  color: #f8f0e5;
 }
 .rsvp-card .form-group {
   margin-top: 7px;
 }
 .attendance-row {
-  color: #334f42;
+  color: #33434f;
   min-height: 48px;
   font-size: var(--gb-text-small);
-  border: 1px solid #215d4247;
+  border: 1px solid #2c5b8047;
   justify-content: space-between;
   align-items: center;
   margin: 14px 0;
@@ -1186,7 +1186,7 @@
   height: 29px;
   color: var(--color-primary);
   background: #fff;
-  border: 1px solid #215d426b;
+  border: 1px solid #2c5b806b;
   border-radius: 50%;
   place-items: center;
   padding: 0;
@@ -1196,7 +1196,7 @@
   margin-top: 7px;
 }
 .rsvp-complete {
-  color: #334f42;
+  color: #33434f;
   padding: 31px 20px;
 }
 .rsvp-result-icon {
@@ -1235,11 +1235,11 @@
 .root {
   --paper: #fcfcfa;
   --paper-wash: #fffdf9ad;
-  --ink: #0e2c1f;
-  --text-color-primary: #215d42;
+  --ink: #0e1f2c;
+  --text-color-primary: #2c5b80;
   color: var(--ink);
   font-family: var(--font-g4-lora, Georgia), serif;
-  background-color: #091c13;
+  background-color: #24496a;
   font-size: 16px;
   line-height: 1.5;
 }
@@ -1340,7 +1340,7 @@
 }
 .hero-section {
   aspect-ratio: 420/652;
-  color: #fff;
+  color: #f8f0e5;
   background-position: top;
   background-repeat: no-repeat;
   background-size: cover;
@@ -1366,7 +1366,7 @@
   inset: 0;
 }
 .wedding-text {
-  color: #fff;
+  color: #f8f0e5;
   text-shadow: 1px 2px 3px #0003;
   margin: 0;
   font-size: 60px;
@@ -1374,7 +1374,7 @@
   line-height: 1;
 }
 .wedding-name-wrapper {
-  color: #fff;
+  color: #f8f0e5;
   width: 100%;
 }
 .hero-tagline {
@@ -1390,7 +1390,7 @@
 }
 .wedding-name {
   box-sizing: border-box;
-  color: #fff;
+  color: #f8f0e5;
   width: 100%;
   font-family: var(--font-g4-lora, Georgia), serif;
   font-size: calc(21px * var(--fit-scale, 1));
@@ -1407,7 +1407,7 @@
   line-height: inherit;
 }
 .wedding-date {
-  color: #fff;
+  color: #f8f0e5;
   letter-spacing: 3px;
   text-indent: 3px;
   margin-top: 0;
@@ -1445,7 +1445,7 @@
   text-shadow:
     0.35px 0,
     -0.35px 0,
-    0 0.6px #0e2c1f3d;
+    0 0.6px #0e1f2c3d;
   font-size: 3.7rem;
   font-weight: 600;
   line-height: 1;
@@ -1544,7 +1544,7 @@
   transform: rotate(-1.8deg);
 }
 .save-date-section {
-  color: #fff;
+  color: #f8f0e5;
   background-position: 50%;
   background-repeat: no-repeat;
   background-size: cover;
@@ -1568,7 +1568,7 @@
   right: 0;
 }
 .save-date-section h2 {
-  color: #fff;
+  color: #f8f0e5;
   font-family: var(--font-g4-ergisa, Georgia), serif;
   letter-spacing: 1px;
   text-shadow: none;
@@ -1649,7 +1649,7 @@
 .invitation-guest-name {
   box-sizing: border-box;
   border-bottom: 1px solid rgba(var(--color-primary-raw), 0.62);
-  color: #334f42;
+  color: #33434f;
   width: min(100%, 310px);
   font-family: var(--font-g4-ergisa, Georgia), serif;
   font-size: calc(28px * var(--fit-scale, 1));
@@ -1786,14 +1786,14 @@
   margin-top: 30px;
 }
 .invitation-event-featured {
-  background: #215d420e;
-  border: 1.5px solid #215d427a;
+  background: #2c5b800e;
+  border: 1.5px solid #2c5b807a;
   border-radius: 18px;
   padding: 24px 18px;
-  box-shadow: 0 18px 34px -28px #0e2c1fbf;
+  box-shadow: 0 18px 34px -28px #0e1f2cbf;
 }
 .invitation-event-block + .invitation-event-block {
-  border-top: 1px solid #215d4247;
+  border-top: 1px solid #2c5b8047;
   margin-top: 44px;
   padding-top: 37px;
 }
@@ -1851,7 +1851,7 @@
   height: auto;
   padding: 10px;
   overflow: hidden;
-  box-shadow: 1px 3px 1px #c1c9c2;
+  box-shadow: 1px 3px 1px #c1c6c9;
 }
 .person-row:not(.reverse) .person-photo {
   transform: translateX(var(--couple-photo-inset)) rotate(-15deg);
@@ -1958,7 +1958,7 @@
 }
 .film-sequence > div {
   aspect-ratio: 314/216;
-  background-color: #364e4324;
+  background-color: #36444e24;
   flex-shrink: 0;
   height: 100%;
   overflow: hidden;
@@ -2042,7 +2042,7 @@
   width: 100%;
   height: 100%;
   padding: 12px;
-  box-shadow: 1px 3px 1px #c1c9c2;
+  box-shadow: 1px 3px 1px #c1c6c9;
 }
 .gallery-person-left .gallery-image-reveal {
   width: calc(50% + 60px);
@@ -2166,7 +2166,7 @@
 .app-footer {
   isolation: isolate;
   aspect-ratio: 9/12;
-  background: #0e2c1f;
+  background: #0e1f2c;
   width: 100%;
   min-height: 360px;
   position: relative;
@@ -2192,7 +2192,7 @@
   right: 0;
 }
 .footer-thank-you {
-  color: #e7f2e9;
+  color: #f8f0e5;
   font-family: var(--font-g4-high-spirited, "Brush Script MT"), cursive;
   margin: 0 0 8px;
   font-size: clamp(54px, 14vw, 65px);
@@ -2201,7 +2201,7 @@
 }
 .footer-tagline {
   overflow-wrap: anywhere;
-  color: #f9fcfa;
+  color: #f8f0e5;
   max-width: 340px;
   font-family: var(--font-g4-lora, Georgia), serif;
   font-size: var(--gb-text-body);
@@ -2211,7 +2211,7 @@
   line-height: 1.55;
 }
 .footer-names {
-  color: #fff;
+  color: #f8f0e5;
   width: 100%;
   font-family: var(--font-g4-lora, Georgia), serif;
   font-size: calc(15px * var(--fit-scale, 1));
@@ -2316,15 +2316,15 @@
 
 /* Nút tới ô xác nhận + thẻ đi xe chung (js/rsvp.js) */
 .go-rsvp-wrap{text-align:center;margin-top:22px}
-.go-rsvp{display:inline-flex;align-items:center;gap:7px;padding:12px 22px;border:0;border-radius:99px;background:var(--color-primary);color:#fff;font-size:var(--gb-text-small);letter-spacing:.03em;box-shadow:0 8px 18px -8px #215d42b0;animation:go-rsvp 2.4s ease-in-out infinite}
-@keyframes go-rsvp{50%{transform:translateY(-2px);box-shadow:0 12px 22px -8px #215d42d0}}
-.bus-card{margin:14px 0;padding:12px 12px 14px;border:1.5px dashed #215d427a;background:#f9fdfb;color:#334f42;text-align:center;transition:background .3s,border-color .3s}
-.bus-card.on{border-style:solid;border-color:var(--color-primary);background:#f2f9f6}
+.go-rsvp{display:inline-flex;align-items:center;gap:7px;padding:12px 22px;border:0;border-radius:99px;background:var(--color-primary);color:#f8f0e5;font-size:var(--gb-text-small);letter-spacing:.03em;box-shadow:0 8px 18px -8px #2c5b80b0;animation:go-rsvp 2.4s ease-in-out infinite}
+@keyframes go-rsvp{50%{transform:translateY(-2px);box-shadow:0 12px 22px -8px #2c5b80d0}}
+.bus-card{margin:14px 0;padding:12px 12px 14px;border:1.5px dashed #2c5b807a;background:#f9fbfd;color:#33434f;text-align:center;transition:background .3s,border-color .3s}
+.bus-card.on{border-style:solid;border-color:var(--color-primary);background:#f2f6f9}
 .bus-q{font-weight:600;color:var(--color-primary);font-size:1rem}
 .bus-note{margin-top:3px;font-size:13px;line-height:1.45;white-space:pre-line}
 .bus-pick{display:grid;grid-template-columns:1.25fr 1fr;gap:8px;margin-top:11px}
-.bus-pick button{min-height:44px;padding:6px;border:1px solid #215d4261;background:#fff;color:#334f42;font-size:var(--gb-text-small);display:flex;align-items:center;justify-content:center;gap:5px}
-.bus-pick button.active{background:var(--color-primary);border-color:var(--color-primary);color:#fff}
+.bus-pick button{min-height:44px;padding:6px;border:1px solid #2c5b8061;background:#fff;color:#33434f;font-size:var(--gb-text-small);display:flex;align-items:center;justify-content:center;gap:5px}
+.bus-pick button.active{background:var(--color-primary);border-color:var(--color-primary);color:#f8f0e5}
 .bus-seats{margin-top:10px;font-size:var(--gb-text-small)}
 .bus-seats b{color:var(--color-primary);font-size:1.15em}
 .bus-pre{display:flex;align-items:center;justify-content:center;margin:0 auto 4px;max-width:300px}
@@ -2332,7 +2332,7 @@
 .bus-card.on .bus-pre .bus-svg{animation:bus-go 1.4s ease-in-out infinite}
 @keyframes bus-go{50%{transform:translateX(4px)}}
 .bus-svg{display:block;overflow:visible}
-.bus-name{font:400 13px var(--font-script);fill:#ecf5f2}
+.bus-name{font:400 13px var(--font-script);fill:#ecf1f5}
 .seat .rider{opacity:0}
 .seat.on .rider{opacity:1}
 .seat.pop .rider{animation:rider-pop .45s cubic-bezier(.3,1.6,.5,1)}
@@ -2341,13 +2341,13 @@
 /* cờ kéo sau xe */
 .bus-flag{flex:1;min-width:0;display:flex;align-items:center;margin-right:-4px;margin-top:6%;transform-origin:100% 50%;animation:flag-wave 1.6s ease-in-out infinite}
 .flag-rope{width:22px;height:14px;flex:none;order:2}
-.flag-cloth{flex:1;min-width:0;padding:5px 6px 5px 12px;background:#fff;border:1.5px solid #215d42;color:#174832;font-size:11.5px;line-height:1.3;text-align:center;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,9px 50%);box-shadow:0 3px 8px -4px #0e2c1f66;overflow-wrap:anywhere}
-.flag-cloth b{display:block;font-size:12.5px;color:#215d42}
+.flag-cloth{flex:1;min-width:0;padding:5px 6px 5px 12px;background:#fff;border:1.5px solid #2c5b80;color:#3a6a90;font-size:11.5px;line-height:1.3;text-align:center;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,9px 50%);box-shadow:0 3px 8px -4px #0e1f2c66;overflow-wrap:anywhere}
+.flag-cloth b{display:block;font-size:12.5px;color:#2c5b80}
 .flag-cloth span{display:block}
 @keyframes flag-wave{50%{transform:skewY(-2.5deg) translateY(1px)}}
 /* cảnh lên xe */
 .bus-ride{position:relative;height:150px;margin:-6px -16px 6px;overflow:hidden;cursor:pointer}
-.ride-road{position:absolute;left:0;right:0;bottom:22px;border-top:2px dashed #cddbd5}
+.ride-road{position:absolute;left:0;right:0;bottom:22px;border-top:2px dashed #cdd5db}
 .ride-bus{position:absolute;left:50%;bottom:12px;width:min(330px,100%);transform:translateX(-50%);display:flex;align-items:center}
 .ride-bus .bus-svg{width:60%;flex:none}
 .driving .bus-flag{animation-duration:.35s}
@@ -2358,7 +2358,7 @@
 @keyframes leg{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
 .ride-walker{animation:bob .36s ease-in-out infinite alternate}
 @keyframes bob{to{margin-bottom:2px}}
-.ride-count{position:absolute;left:0;right:0;top:6px;font-size:var(--gb-text-small);color:#334f42}
+.ride-count{position:absolute;left:0;right:0;top:6px;font-size:var(--gb-text-small);color:#33434f}
 .ride-count b{color:var(--color-primary);font-size:1.2em}
 .ride-count.go{font-weight:600;color:var(--color-primary);animation:rider-pop .5s cubic-bezier(.3,1.6,.5,1)}
 /* cô dâu buồn */
