@@ -99,10 +99,13 @@
   const calendar = () => {
     const [y, m, d] = C.countdown.date.split('-').map(Number);
     const first = (new Date(y, m - 1, 1).getDay() + 6) % 7, days = new Date(y, m, 0).getDate();
+    // ngày có lễ khác trong cùng tháng (vd. bữa cơm hôm trước): khoanh vòng nhỏ, ngày cưới vẫn là trái tim
+    const ym = `${y}-${String(m).padStart(2, '0')}-`;
+    const sub = new Set([...C.invitation.events.groom, ...C.invitation.events.bride].filter((e) => e.date?.startsWith(ym)).map((e) => +e.date.slice(8)).filter((x) => x !== d));
     return `<div class="cal"><div class="cal-head"><span>Tháng</span><b>${String(m).padStart(2, '0')}</b><span>${y}</span></div>
       <div class="cal-grid">${['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((x) => `<i>${x}</i>`).join('')}${'<span></span>'.repeat(first)}${Array.from({ length: days }, (_, i) => i + 1 === d
         ? `<span class="cal-day">${d}<svg viewBox="0 0 48 44" aria-hidden="true"><path pathLength="1" d="M24,40 C8,28 3,20 3,13 C3,6 8,2.5 13,2.5 C18,2.5 22,6 24,11 C26,6 30,2.5 35,2.5 C40,2.5 45,6 45,13 C45,20 40,28 22,41"/></svg></span>`
-        : `<span>${i + 1}</span>`).join('')}</div></div>`;
+        : sub.has(i + 1) ? `<span class="cal-sub">${i + 1}</span>` : `<span>${i + 1}</span>`).join('')}</div></div>`;
   };
   App.renderEvents = (side) => C.invitation.events[side].map(eventBlock).join('');
 

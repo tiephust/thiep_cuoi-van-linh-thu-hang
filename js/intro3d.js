@@ -330,7 +330,7 @@
     [-0.1, -3.4, -0.2], [0.9, -4.2, -0.4], [1.8, -5.6, -0.6], [2.6, -7.0, -0.8],
   ];
   const BODY_END = 12; // điểm cuối thân ở tư thế đứng
-  const R = (u) => 0.03 + 0.2 * pow(1 - u, 0.9) * (0.82 + 0.3 * sm(u / 0.22)); // bán kính thân
+  const R = (u) => 0.06 + 0.19 * pow(1 - u, 0.65) * (0.82 + 0.3 * sm(u / 0.22)); // bán kính thân: đuôi thon chậm, khúc cuối vẫn mập
   const LEGS = [[0.14, 1], [0.15, -1], [0.57, 1], [0.58, -1]];
 
   /* Phượng: gốc PA, mặt hướng -x (về phía minh châu) */
@@ -485,9 +485,9 @@
     });
 
     /* ---------- RỒNG: chóp đuôi xòe lửa (khung đuôi: x ra xa, y lưng, z ngang) ---------- */
-    for (let k = 0; k < 9; k++) {
-      const a = -1.1 + (2.2 * k) / 8, L = 0.55 - 0.2 * abs(a);
-      strand(D_TAIL, [[0, 0, 0], [L * 0.4 * cos(a), L * 0.4 * sin(a), 0.03 * (k - 4)], [L * 0.8 * cos(a * 1.15), L * 0.8 * sin(a * 1.15) + 0.05, 0.05 * (k - 4)], [L * cos(a * 1.3), L * sin(a * 1.3) + 0.12, 0.06 * (k - 4)]], 22, k % 2 ? C.goldHi : C.mint, 0.08, k * 0.7);
+    for (let k = 0; k < 11; k++) { // chóp đuôi to, xòe rộng như vây lửa
+      const a = -1.25 + (2.5 * k) / 10, L = 0.95 - 0.3 * abs(a);
+      strand(D_TAIL, [[0, 0, 0], [L * 0.4 * cos(a), L * 0.4 * sin(a), 0.03 * (k - 5)], [L * 0.8 * cos(a * 1.15), L * 0.8 * sin(a * 1.15) + 0.05, 0.05 * (k - 5)], [L * cos(a * 1.3), L * sin(a * 1.3) + 0.12, 0.06 * (k - 5)]], 30, k % 2 ? C.goldHi : C.mint, 0.08, k * 0.7);
     }
 
     /* ---------- PHƯỢNG: thân, cổ, đầu (khung phượng, mặt hướng -x) ---------- */
@@ -912,8 +912,9 @@
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       wide = sm((camera.aspect - 0.75) / 0.95);
-      dOff = [0.35 - 1.35 * wide, -0.25 + 1.3 * wide, 0];
-      pOff = [-0.4 + 1.45 * wide, 0.45 - 1.4 * wide, 0];
+      // hai con ngang hàng, đầu rồng và đầu phượng cùng độ cao, sát hai bên minh châu như đang ôm lấy ngọc
+      dOff = [-0.25 - 0.5 * wide, 0.35, 0];
+      pOff = [0.5 + 0.55 * wide, 0.35 - 1.95, 0];
       path = makePath(dOff);
       // đo khung hình ở tư thế đứng để căn camera
       const keep = { ...st }, kt = st.time;
@@ -927,10 +928,10 @@
       const x0 = q(xs, 0.004), x1 = q(xs, 0.996), y0 = q(ys, 0.004), y1 = q(ys, 0.996);
       Object.assign(st, keep); st.time = kt;
       const half = Math.tan((camera.fov * PI) / 360);
-      const bw = Math.max(abs(x0), abs(x1)) * 1.06, bh = (y1 - y0) / 2;
+      const bw = Math.max(abs(x0), abs(x1)) * 1.1, bh = (y1 - y0) / 2 * 1.12; // chừa biên cho cánh vỗ cao và phần gần máy quay
       const short = h < 560 && camera.aspect > 1; // điện thoại xoay ngang: chữ chiếm phần lớn hơn
       const room = camera.aspect < 1 ? 0.7 : short ? 0.6 : 0.72; // chừa chỗ cho chữ phía dưới và nút Bỏ qua phía trên
-      dist = max(bw / (half * camera.aspect), bh / (room * half)) * (camera.aspect < 1 ? 0.94 : 1.02);
+      dist = max(bw / (half * camera.aspect), bh / (room * half)) * (camera.aspect < 1 ? 1.0 : 1.02);
       hh = dist * half;
       target.set(0, (y0 + y1) / 2 - hh * (camera.aspect < 1 ? 0.15 : short ? 0.24 : 0.14), 0);
       U.uPx.value = (renderer.getPixelRatio() * h * 0.043) / half;

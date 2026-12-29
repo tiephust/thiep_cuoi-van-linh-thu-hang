@@ -21,7 +21,7 @@ window.CONFIG = {
   /* ---------- Đếm ngược: YYYY-MM-DD, HH:mm ---------- */
   countdown: {
     date: '2027-01-08',
-    time: '13:00',
+    time: '13:15',
     heading: 'We will become\nHusband and Wife in',
     envelopeImages: ['assets/images/hl-7564.jpg', 'assets/images/hl-8131.jpg'],
   },
@@ -33,12 +33,12 @@ window.CONFIG = {
     bride: {
       label: 'Nhà gái', father: 'Nguyễn Duy Kiên', mother: 'Nguyễn Thị Ý',
       address: 'TDP Đỉnh, P. Quế Võ, TP Bắc Ninh',
-      map: '',
+      map: 'https://www.google.com/maps?q=21.1512567,106.1588309', // toạ độ tư gia nhà gái
     },
     groom: {
       label: 'Nhà trai', father: 'Nguyễn Văn Xuân', mother: 'Nguyễn Thị Vinh',
       address: 'TDP Lựa, TDP Đỉnh, P. Quế Võ, TP Bắc Ninh',
-      map: false, // theo yêu cầu: chỉ để bản đồ nhà gái
+      map: 'https://www.google.com/maps?q=21.1439380,106.1744330', // toạ độ tư gia nhà trai
     },
   },
 
@@ -46,7 +46,7 @@ window.CONFIG = {
      Tên khách riêng: thêm ?khach=Anh+Nam vào link. Bên nào không có lịch thì ẩn nút chuyển bên. */
   invitation: {
     prefix: 'Trân trọng kính mời',
-    guest: 'Quý vị & Gia đình',
+    guest: 'Quý vị',
     message: 'Tới dự bữa cơm thân mật\nvà chung vui cùng gia đình chúng tôi',
     firstSide: 'bride',
     scheduleSide: 'bride', // chỉ nhà gái có lịch: link nhà trai cũng xem lịch nhà gái, không có nút chuyển bên
@@ -54,10 +54,10 @@ window.CONFIG = {
       bride: [
         { name: 'Bữa cơm thân mật', date: '2027-01-07', time: '16:00', featured: false,
           location: 'Tư gia nhà gái\nTDP Đỉnh, P. Quế Võ, TP Bắc Ninh',
-          map: 'https://www.google.com/maps/search/?api=1&query=TDP%20%C4%90%E1%BB%89nh%2C%20Qu%E1%BA%BF%20V%C3%B5%2C%20B%E1%BA%AFc%20Ninh' },
-        { name: 'Lễ Vu Quy', date: '2027-01-08', time: '13:00', featured: true,
+          map: 'https://www.google.com/maps?q=21.1512567,106.1588309' },
+        { name: 'Lễ Vu Quy', date: '2027-01-08', time: '13:15', featured: true,
           location: 'Tư gia nhà gái\nTDP Đỉnh, P. Quế Võ, TP Bắc Ninh',
-          map: 'https://www.google.com/maps/search/?api=1&query=TDP%20%C4%90%E1%BB%89nh%2C%20Qu%E1%BA%BF%20V%C3%B5%2C%20B%E1%BA%AFc%20Ninh' },
+          map: 'https://www.google.com/maps?q=21.1512567,106.1588309' },
       ],
       groom: [], // chưa có lịch nhà trai: không tự gán lịch nhà gái
     },
