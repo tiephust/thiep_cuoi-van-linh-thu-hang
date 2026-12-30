@@ -117,7 +117,16 @@ window.CONFIG = {
   },
   rsvp: { enabled: false, eyebrow: 'Xác nhận tham dự', title: 'Trân trọng đón tiếp!' },
   bus: { groom: { enabled: false }, bride: { enabled: false } },
-  gift: { enabled: false },
+  gift: {
+    enabled: true,
+    title: 'Mừng cưới',
+    message: 'Sự hiện diện của Quý vị là niềm hạnh phúc của chúng tôi.',
+    groomQr: 'assets/images/qr-chu-re.png', // để '' nếu muốn ẩn
+    brideQr: 'assets/images/qr-co-dau.png',
+    // [chủ tài khoản, ngân hàng, số tài khoản] hiện dưới mã QR
+    groomBank: ['NGUYEN VAN LINH', 'Techcombank', '4471686868'],
+    brideBank: ['NGUYEN THI THU HANG', 'VietinBank', '107875288061'],
+  },
   footer: {
     image: 'assets/images/hl-8398.jpg',
     title: 'Thank you',
