@@ -1,3 +1,6 @@
 # Du lieu khach gui khi chay server.js
 data/*.json
 data/*.tmp
+
+# Anh goc do phan giai cao (~200 MB), chi de xuat ra assets/images
+/img/

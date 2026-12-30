@@ -54,7 +54,7 @@
 
     const root = App.$('#op'), $ = (s) => App.$(s, root);
     const doors = $('.op-doors'), L = $('.dr-l'), R = $('.dr-r'), seal = $('.dr-seal'), words = App.$$('.op-words p', root);
-    const style = ['long-phung', 'long-phung-2d', 'chim', 'cay', 'tim'].includes(q.get('mo')) ? q.get('mo') : op.style || 'long-phung';
+    const style = ['long-phung', 'long-phung-2d', 'long-phung-hat', 'chim', 'cay', 'tim'].includes(q.get('mo')) ? q.get('mo') : op.style || 'long-phung';
     let gl = null, shown = false, opening = false, closed = false, auto = 0, ready = false, wanted = false;
 
     const showDoors = async () => {

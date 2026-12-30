@@ -23,7 +23,7 @@ window.CONFIG = {
     date: '2027-01-08',
     time: '13:15',
     heading: 'Our wedding begins in',
-    envelopeImages: ['assets/images/hl-8131.jpg', 'assets/images/hl-7564.jpg'], // [ảnh phải nằm trên, ảnh trái]
+    envelopeImages: ['assets/images/hl-7317.jpg', 'assets/images/hl-7564.jpg'], // [ảnh phải nằm trên, ảnh trái]
   },
   saveTheDate: { image: 'assets/images/hl-7280.jpg', title: 'Save the Date' },
 
@@ -81,23 +81,25 @@ window.CONFIG = {
 
   /* ---------- Album ---------- (cách ghi xem README.md) */
   album: {
-    // Mạch ảnh: bìa (7043) -> phong thư đếm ngược (7564, 8131 rèm voan) -> Save the date nụ hôn (7280)
-    // -> cô dâu (7767) / chú rể (7526 cắt riêng) -> album: vẫy chào giữa vườn hoa (8398), hoa cưới (7681),
-    //    bó hoa đỏ (7461), cầu Ô Thước + nắm tay (7317), đèn trời + vườn hoa (8460)
-    // -> sổ lưu bút (7848) -> lời cảm ơn, khoác tay sánh bước (7662). Mỗi ảnh xuất hiện một lần.
-    cover: ['assets/images/hl-8398.jpg', 'assets/images/hl-7681.jpg'],
+    // Mạch ảnh, mỗi ảnh một lần (trừ ảnh bìa dùng lại ở sổ lưu bút), hết bộ vest đen mới sang bộ vest xám:
+    // VEST ĐEN  bìa (7043, nền trắng) -> phong thư nắm tay (7564) + tóc xoã (7317) -> Save the date (7280)
+    //           -> chú rể (7526 cắt riêng) / cô dâu (7767) -> album hoa đỏ (7461, 7681) -> khoác tay (7662)
+    // VEST XÁM  sau cầu Ô Thước: rèm voan (8131) -> sau đèn trời: cận mặt (8076)
+    //           -> sổ lưu bút dùng lại ảnh bìa nền trắng (7043) -> lời cảm ơn, vẫy tay chào (8398)
+    // Chưa dùng: hl-7848.jpg (nền xám), hl-8460.jpg (nắm tay giữa vườn hoa).
+    cover: ['assets/images/hl-7461.jpg', 'assets/images/hl-7681.jpg'],
     chapters: [
       { tone: 'light', photos: [
-        ['arch', 'assets/images/hl-7461.jpg', 1, 'hoa'],
+        ['arch', 'assets/images/hl-7662.jpg', 1, 'hoa'],
       ] },
       { tone: 'light', scene: 'cau', photos: [
-        ['full', 'assets/images/hl-7317.jpg', 1, 'lat'],
+        ['full', 'assets/images/hl-8131.jpg', 1, 'lat'],
       ] },
       { tone: 'red', scene: 'den', photos: [
-        ['arch', 'assets/images/hl-8460.jpg', 1, 'quat'],
+        ['arch', 'assets/images/hl-8076.jpg', 1, 'quat'],
       ] },
     ],
-    film: [], // chỉ có 14 ảnh: không lặp ảnh trong băng phim
+    film: [], // chỉ có 13 ảnh: không lặp ảnh trong băng phim
   },
 
   /* ---------- Nơi lưu lời chúc ----------
@@ -109,7 +111,7 @@ window.CONFIG = {
     enabled: true,
     title: 'Sổ lưu bút',
     subtitle: 'Ký tên và gửi những lời chúc tốt đẹp nhất\nđến cô dâu chú rể trong ngày trọng đại.',
-    boardImage: 'assets/images/hl-7848.jpg',
+    boardImage: 'assets/images/hl-7043.jpg',
     signatureColor: '#0f3a2a',
     pageSize: 5,
   },
@@ -117,18 +119,18 @@ window.CONFIG = {
   bus: { groom: { enabled: false }, bride: { enabled: false } },
   gift: { enabled: false },
   footer: {
-    image: 'assets/images/hl-7662.jpg',
+    image: 'assets/images/hl-8398.jpg',
     title: 'Thank you',
     message: '', // đã có Thank you nên bỏ đoạn cảm ơn; điền chữ vào đây nếu muốn hiện lại
   },
 
   /* ---------- Nhạc ---------- */
-  music: { enabled: true, src: 'assets/audio/canon.mp3', volume: 0.3, autoPlay: true, startAt: 0 },
+  music: { enabled: true, src: 'assets/audio/ngay-tuyet-voi-nhat.mp3', volume: 0.3, autoPlay: true, startAt: 0 },
 
   /* ---------- HIỆU ỨNG & CHUYỂN CẢNH ---------- */
   effects: {
     // Màn mở: Long – Phụng 3D -> cửa kéo đóng dấu L&H -> tự mở sau autoOpenAfter ms (khách chạm thì mở ngay)
-    //   style: 'long-phung' (khối vàng 3D) | 'long-phung-2d' (tranh ép kim 2D) | 'chim' | 'cay' | 'tim'. Xem thử: ?mo=long-phung-2d
+    //   style: 'long-phung' (khối vàng 3D) | 'long-phung-2d' (tranh ép kim 2D) | 'long-phung-hat' (hạt vàng 3D) | 'chim' | 'cay' | 'tim'. Xem thử: ?mo=long-phung-2d
     //   tone (nền cảnh Long – Phụng): 'luc-bao' xanh ngọc hợp tông thiệp | 'xanh' xanh da trời
     opening: {
       enabled: true, style: 'long-phung', tone: 'luc-bao', sceneSpeed: 1, autoOpenAfter: 2500, doorMs: 1900,
@@ -159,6 +161,7 @@ window.CONFIG = {
     'hl-7681.jpg': [0.5, 0.3],
     'hl-7767.jpg': [0.42, 0.28],
     'hl-7848.jpg': [0.5, 0.4],
+    'hl-8076.jpg': [0.5, 0.4],
     'hl-8131.jpg': [0.55, 0.28],
     'hl-8398.jpg': [0.5, 0.35],
     'hl-8460.jpg': [0.5, 0.35],
