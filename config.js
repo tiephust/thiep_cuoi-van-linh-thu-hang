@@ -134,7 +134,7 @@ window.CONFIG = {
   },
 
   /* ---------- Nhạc ---------- */
-  music: { enabled: true, src: 'assets/audio/ngay-tuyet-voi-nhat.mp3', volume: 0.3, autoPlay: true, startAt: 0 },
+  music: { enabled: true, src: 'assets/audio/ngay-tuyet-voi-nhat-diep-khuc.mp3', volume: 0.3, autoPlay: true, startAt: 0 },
 
   /* ---------- HIỆU ỨNG & CHUYỂN CẢNH ---------- */
   effects: {
