@@ -104,7 +104,7 @@ window.CONFIG = {
 
   /* ---------- Nơi lưu lời chúc ----------
      '' = lời chúc chỉ lưu trên máy khách (hoặc data/ khi chạy chay.bat). Dán link Apps Script khi có. */
-  backend: { googleSheet: '' },
+  backend: { googleSheet: 'https://script.google.com/macros/s/AKfycbwB3rrvWVY7o0RlKWNhUZgWm_39B1eYvZPe3YjXYDJgjO-T2jU48fZdvg3xaFCnNv3W/exec' },
 
   /* ---------- Sổ lưu bút / Xác nhận / Mừng cưới / Kết ---------- */
   guestbook: {
